@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Price Tracker</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --subtle: #efece5;
+    --border: #ddd7cb;
+    --border-strong: #c7bfb0;
+    --ink: #16191e;
+    --muted: #555b66;
+    --teal: #0f6b60;
+    --teal-dark: #0a524a;
+    --teal-soft: #e6f2f0;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --ok: #15803d;
+    --ok-soft: #dcfce7;
+    --err: #b91c1c;
+    --err-soft: #fee2e2;
+    --code-bg: #141923;
+    --code-head: #1d2534;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--subtle);
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #132524 0%, #0f6b60 100%);
+    color: #f6f4ef;
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.16);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.18; letter-spacing: -0.02em; }
+  .hero p { margin: 0 0 12px; font-size: 13.5px; color: rgba(246,244,239,0.88); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .hbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #ffffff;
+    background: rgba(255,255,255,0.12);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .hbtn:hover { background: rgba(255,255,255,0.22); text-decoration: none; }
+  .hbtn.primary { background: #f6f4ef; color: #132524; border-color: #f6f4ef; }
+  .hbtn.primary:hover { background: #ffffff; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 9px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat b { display: block; font-size: 21px; line-height: 1.1; }
+  .stat span { font-size: 10.5px; opacity: .86; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px;
+    margin-bottom: 14px;
+  }
+  .tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all .14s ease;
+  }
+  .tab:hover { background: var(--subtle); color: var(--ink); }
+  .tab.active { background: var(--teal); color: #fff; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Cards & Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+  .card h3 { margin: 0 0 6px; font-size: 13.5px; color: var(--ink); }
+  .card p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+  .card p:last-child { margin-bottom: 0; }
+  .mt { margin-top: 12px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .tag.teal { background: var(--teal-soft); color: var(--teal); border-color: rgba(15,107,96,0.25); }
+
+  /* Lists */
+  ul.clean { margin: 0; padding-left: 16px; color: var(--muted); font-size: 12.8px; }
+  ul.clean li { margin-bottom: 4px; }
+  ul.clean strong { color: var(--ink); }
+
+  /* Tables */
+  .twrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12.4px; }
+  th {
+    text-align: left;
+    padding: 8px 10px;
+    background: var(--subtle);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #ece7dc;
+    color: var(--muted);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: var(--ink); }
+
+  .m {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .GET { background: #e0f2fe; color: #0369a1; }
+  .POST { background: #dcfce7; color: #15803d; }
+  .PATCH { background: #fef3c7; color: #b45309; }
+  .DELETE { background: #fee2e2; color: #b91c1c; }
+
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .pill.info { background: var(--teal-soft); color: var(--teal); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.warn { background: var(--amber-soft); color: var(--amber); }
+
+  /* Code */
+  .code {
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--code-bg);
+    border: 1px solid #263042;
+  }
+  .code-h {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    background: var(--code-head);
+    color: #9aa5b8;
+    font-family: var(--mono);
+    font-size: 10.5px;
+  }
+  .code-h span { color: #7dd3c8; font-weight: 700; text-transform: uppercase; }
+  .copy {
+    border: 1px solid #38455d;
+    background: #232e42;
+    color: #e5e9f0;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  pre {
+    margin: 0;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 11.4px;
+    line-height: 1.5;
+    color: #e5e9f0;
+  }
+
+  /* Alert Preview Form */
+  .form {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1fr 0.9fr auto;
+    gap: 8px;
+    align-items: end;
+  }
+  .field label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 3px; color: var(--ink); }
+  .field input, .field select, .ro {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-family: var(--sans);
+    background: #fff;
+  }
+  .ro { background: var(--subtle); font-family: var(--mono); font-weight: 700; border-color: var(--border); }
+  .btn {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 7px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--teal-dark); }
+  .btn-sm { padding: 3px 8px; font-size: 11px; background: var(--subtle); color: var(--ink); border: 1px solid var(--border-strong); border-radius: 5px; cursor: pointer; }
+  .note {
+    background: var(--amber-soft);
+    border: 1px solid rgba(180,83,9,0.25);
+    border-left: 4px solid var(--amber);
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 12px;
+    color: #78350f;
+    margin-bottom: 10px;
+  }
+  .info-note {
+    background: var(--teal-soft);
+    border: 1px solid rgba(15,107,96,0.22);
+    border-left: 4px solid var(--teal);
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 12px;
+    color: #134e4a;
+    margin-bottom: 10px;
+  }
+  .msg { margin-top: 8px; font-size: 12px; font-weight: 600; }
+  .foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; }
+    .grid-2, .grid-3, .form { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Web Technology Laboratory &middot; Open-Ended Project</span>
+      <h1>Price Tracker</h1>
+      <p>Full-stack cryptocurrency price monitor &amp; alert platform built with Node.js, native TypeScript, Express 4, MySQL (InnoDB), and live Binance spot ticker polling every 5 seconds.</p>
+      <div class="hero-actions">
+        <a class="hbtn primary" href="https://github.com/supreethsnm-prog/PriceTracker" target="_blank" rel="noopener noreferrer">View GitHub Repo &nearr;</a>
+        <button class="hbtn" type="button" data-jump="preview">Try Alert Preview</button>
+        <button class="hbtn" type="button" data-jump="api">Browse 12 Endpoints</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>7</b><span>Frontend Pages</span></div>
+      <div class="stat"><b>12</b><span>REST Endpoints</span></div>
+      <div class="stat"><b>8</b><span>MySQL Tables</span></div>
+      <div class="stat"><b>10</b><span>Tracked Coins</span></div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Project sections">
+    <button class="tab active" type="button" data-tab="overview">Overview &amp; Architecture</button>
+    <button class="tab" type="button" data-tab="api">REST API (12)</button>
+    <button class="tab" type="button" data-tab="db">Database &amp; Coins</button>
+    <button class="tab" type="button" data-tab="preview">Interactive Alert Preview</button>
+    <button class="tab" type="button" data-tab="code">Code &amp; Setup</button>
+    <button class="tab" type="button" data-tab="testing">Requirements &amp; Testing</button>
+  </nav>
+
+  <!-- TAB 1: OVERVIEW & ARCHITECTURE -->
+  <section class="panel active" id="panel-overview">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Problem Statement</h3>
+        <p>Cryptocurrency markets trade 24/7 with rapid price swings. Manually checking exchange tabs makes it easy to miss target entry/exit thresholds or sharp percentage moves across multiple assets.</p>
+      </div>
+      <div class="card">
+        <h3>Proposed Solution</h3>
+        <p>Automates monitoring with a 7-page HTML/CSS/JS frontend, a typed Express backend (<code>backend/server.ts</code>), a 5-second Binance polling worker, and normalized MySQL storage across 8 InnoDB tables.</p>
+      </div>
+    </div>
+
+    <div class="card mt">
+      <h2>3-Tier System Architecture</h2>
+      <svg viewBox="0 0 920 220" width="100%" role="img" aria-label="Price Tracker Architecture" style="display:block;max-width:920px;margin:4px auto 0;">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#0f6b60"/></marker></defs>
+        <rect x="14" y="34" width="210" height="150" rx="11" fill="#e6f2f0" stroke="#0f6b60" stroke-width="1.8"/>
+        <text x="119" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f6b60">FRONTEND (7-PAGE MPA)</text>
+        <text x="119" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16191e">HTML5 · CSS3 · Vanilla JS</text>
+        <text x="119" y="106" text-anchor="middle" font-family="monospace" font-size="10.2" fill="#334155">index · login · register</text>
+        <text x="119" y="124" text-anchor="middle" font-family="monospace" font-size="10.2" fill="#334155">markets · watchlist</text>
+        <text x="119" y="142" text-anchor="middle" font-family="monospace" font-size="10.2" fill="#334155">set-alert · history</text>
+        <text x="119" y="166" text-anchor="middle" font-size="10.2" fill="#555b66">Polls every 3–5 seconds</text>
+
+        <line x1="226" y1="108" x2="294" y2="108" stroke="#0f6b60" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
+        <text x="260" y="98" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#555b66">REST JSON</text>
+        <text x="260" y="124" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#555b66">+ Cookie</text>
+
+        <rect x="296" y="14" width="300" height="192" rx="11" fill="#ffffff" stroke="#16191e" stroke-width="1.8"/>
+        <text x="446" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16191e">BACKEND (NODE.JS + TYPESCRIPT)</text>
+        <rect x="314" y="50" width="264" height="66" rx="8" fill="#f6f4ef" stroke="#c7bfb0"/>
+        <text x="446" y="72" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#16191e">backend/server.ts</text>
+        <text x="446" y="90" text-anchor="middle" font-size="10.5" fill="#555b66">Express 4.22 · scrypt · UUID sessions</text>
+        <text x="446" y="106" text-anchor="middle" font-size="10" fill="#555b66">Serves /frontend + 12 /api/* endpoints</text>
+        <rect x="314" y="126" width="264" height="66" rx="8" fill="#fef3c7" stroke="#d97706"/>
+        <text x="446" y="148" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#92400e">priceChecker.js + binance.js</text>
+        <text x="446" y="166" text-anchor="middle" font-size="10.5" fill="#78350f">Background tick every 5s (busy guard)</text>
+        <text x="446" y="182" text-anchor="middle" font-size="10" fill="#78350f">Fires alerts &amp; prunes price_ticks &gt; 2 min</text>
+
+        <line x1="598" y1="84" x2="668" y2="76" stroke="#0f6b60" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
+        <text x="633" y="68" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#555b66">mysql2</text>
+        <line x1="598" y1="146" x2="668" y2="108" stroke="#0f6b60" stroke-width="1.8" marker-end="url(#ar)"/>
+        <line x1="598" y1="168" x2="668" y2="176" stroke="#0f6b60" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
+        <text x="633" y="190" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#555b66">HTTPS GET</text>
+
+        <rect x="670" y="14" width="236" height="118" rx="11" fill="#f6f4ef" stroke="#0f6b60" stroke-width="1.8"/>
+        <text x="788" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f6b60">MYSQL (INNODB)</text>
+        <text x="788" y="58" text-anchor="middle" font-family="monospace" font-size="10.8" font-weight="700" fill="#16191e">price_tracker (8 tables)</text>
+        <text x="788" y="78" text-anchor="middle" font-family="monospace" font-size="9.8" fill="#334155">users · sessions · assets</text>
+        <text x="788" y="95" text-anchor="middle" font-family="monospace" font-size="9.8" fill="#334155">watchlist · alerts · alert_history</text>
+        <text x="788" y="112" text-anchor="middle" font-family="monospace" font-size="9.8" fill="#334155">price_ticks · telegram_connections</text>
+
+        <rect x="670" y="144" width="236" height="62" rx="11" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+        <text x="788" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">BINANCE PUBLIC API</text>
+        <text x="788" y="189" text-anchor="middle" font-family="monospace" font-size="9.6" fill="#0c4a6e">api.binance.com/api/v3/ticker/price</text>
+      </svg>
+    </div>
+
+    <div class="twrap mt">
+      <table>
+        <thead><tr><th>Layer</th><th>Technology</th><th>Role in Project</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Frontend</strong></td><td>HTML5, CSS3, Vanilla JS (7 pages)</td><td>Landing, register, login, live markets, watchlist, alert builder, history</td></tr>
+          <tr><td><strong>Backend</strong></td><td>Node.js (native TS) + Express <code>4.22.3</code></td><td>Runs <code>backend/server.ts</code> directly; serves static files + 12 JSON routes</td></tr>
+          <tr><td><strong>Types</strong></td><td>TypeScript <code>7.1.2</code> (<code>strict: true</code>)</td><td>Typed DB rows (<code>UserRow</code>, <code>AssetRow</code>), <code>ConditionType</code> union, <code>tsc</code></td></tr>
+          <tr><td><strong>Database</strong></td><td>MySQL InnoDB + <code>mysql2 3.27.0</code></td><td>Pooled connections, FK cascades, <code>DECIMAL(20,8)</code> price precision</td></tr>
+          <tr><td><strong>Security</strong></td><td><code>node:crypto</code> (<code>scrypt</code> + <code>randomUUID</code>)</td><td>16-byte per-user salt, 24h UUID sessions, <code>httpOnly</code> strict cookies</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: REST API -->
+  <section class="panel" id="panel-api">
+    <div class="twrap">
+      <table>
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Behavior / Request Body</th></tr></thead>
+        <tbody>
+          <tr><td><span class="m POST">POST</span></td><td><code>/api/register</code></td><td>Public</td><td><code>{ name, email, password }</code> &mdash; stores salted <code>scrypt</code> hash; <code>409</code> on duplicate</td></tr>
+          <tr><td><span class="m POST">POST</span></td><td><code>/api/login</code></td><td>Public</td><td><code>{ email, password }</code> &mdash; inserts 24h UUID session &amp; sets <code>httpOnly</code> cookie</td></tr>
+          <tr><td><span class="m POST">POST</span></td><td><code>/api/logout</code></td><td>Required</td><td>Deletes session row from MySQL and clears <code>session_id</code> cookie</td></tr>
+          <tr><td><span class="m GET">GET</span></td><td><code>/api/assets</code></td><td>Public</td><td>Returns all 10 tracked coins ordered by <code>asset_id</code> with latest price</td></tr>
+          <tr><td><span class="m GET">GET</span></td><td><code>/api/watchlist</code></td><td>Required</td><td>Lists logged-in user&rsquo;s saved coins joined with current price</td></tr>
+          <tr><td><span class="m POST">POST</span></td><td><code>/api/watchlist</code></td><td>Required</td><td><code>{ symbol }</code> &mdash; adds coin to watchlist; <code>409</code> if already added</td></tr>
+          <tr><td><span class="m DELETE">DELETE</span></td><td><code>/api/watchlist/:symbol</code></td><td>Required</td><td>Removes coin from current user&rsquo;s watchlist</td></tr>
+          <tr><td><span class="m GET">GET</span></td><td><code>/api/alerts</code></td><td>Required</td><td>Returns all alerts belonging to the authenticated user</td></tr>
+          <tr><td><span class="m POST">POST</span></td><td><code>/api/alerts</code></td><td>Required</td><td><code>{ symbol, conditionType, targetPrice | percentChange }</code></td></tr>
+          <tr><td><span class="m PATCH">PATCH</span></td><td><code>/api/alerts/:id</code></td><td>Required</td><td><code>{ status: "ACTIVE" | "INACTIVE" }</code> &mdash; toggles alert on/off</td></tr>
+          <tr><td><span class="m DELETE">DELETE</span></td><td><code>/api/alerts/:id</code></td><td>Required</td><td>Deletes alert only if owned by logged-in user (<code>WHERE user_id = ?</code>)</td></tr>
+          <tr><td><span class="m GET">GET</span></td><td><code>/api/history</code></td><td>Required</td><td>Returns fired alert audit rows joined with symbol, newest first</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: DATABASE & COINS -->
+  <section class="panel" id="panel-db">
+    <div class="grid-2">
+      <div class="twrap">
+        <table>
+          <thead><tr><th>Table</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>users</code></td><td>Unique email, <code>password_hash</code>, <code>password_salt</code></td></tr>
+            <tr><td><code>assets</code></td><td>10 crypto pairs with <code>DECIMAL(20,8)</code> <code>last_price</code></td></tr>
+            <tr><td><code>sessions</code></td><td>UUID login tokens with 24h <code>expires_at</code></td></tr>
+            <tr><td><code>watchlist</code></td><td>Many-to-many join (composite PK <code>user_id, asset_id</code>)</td></tr>
+            <tr><td><code>alerts</code></td><td><code>CROSSES_ABOVE</code>, <code>CROSSES_BELOW</code>, <code>PERCENT_CHANGE</code></td></tr>
+            <tr><td><code>alert_history</code></td><td>Fired price, timestamp, notification status</td></tr>
+            <tr><td><code>telegram_connections</code></td><td>1-to-1 schema prepared for future Telegram delivery</td></tr>
+            <tr><td><code>price_ticks</code></td><td>Rolling price snapshots pruned after 2 minutes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>10 Pre-Seeded Crypto Pairs (<code>schema.sql</code>)</h3>
+        <p>Seeded automatically by <code>npm run db:setup</code>. Optional <code>sample_data.sql</code> loads 75 demo rows across all 8 tables.</p>
+        <div class="tags">
+          <span class="tag teal">BTCUSDT</span><span class="tag teal">ETHUSDT</span><span class="tag teal">SOLUSDT</span>
+          <span class="tag">ZECUSDT</span><span class="tag">WLFIUSDT</span><span class="tag">XRPUSDT</span>
+          <span class="tag">BNBUSDT</span><span class="tag">NEARUSDT</span><span class="tag">HYPEUSDT</span><span class="tag">TRXUSDT</span>
+        </div>
+        <h3 style="margin-top:14px;">7 Frontend Pages</h3>
+        <ul class="clean">
+          <li><code>index.html</code> &mdash; Landing hero &amp; CTA</li>
+          <li><code>register.html</code> &amp; <code>login.html</code> &mdash; Auth (auto-login after register)</li>
+          <li><code>markets.html</code> &mdash; Live prices + watchlist toggle</li>
+          <li><code>watchlist.html</code> &mdash; Saved coins with alert shortcut</li>
+          <li><code>set-alert.html</code> &mdash; Alert builder, pause/resume, delete</li>
+          <li><code>history.html</code> &mdash; Triggered alerts chronological log</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: INTERACTIVE PREVIEW -->
+  <section class="panel" id="panel-preview">
+    <div class="note"><strong>Static Preview:</strong> Uses the 10 coins and reference prices from the repo&rsquo;s <code>sample_data.sql</code> (does not hit live Binance API inside Google Sites).</div>
+    <div class="card">
+      <div class="form">
+        <div class="field">
+          <label for="sym">Coin Symbol</label>
+          <select id="sym"></select>
+        </div>
+        <div class="field">
+          <label>Sample Price</label>
+          <div class="ro" id="sprice">$88,000</div>
+        </div>
+        <div class="field">
+          <label for="cond">Condition</label>
+          <select id="cond">
+            <option value="CROSSES_ABOVE">CROSSES_ABOVE</option>
+            <option value="CROSSES_BELOW">CROSSES_BELOW</option>
+            <option value="PERCENT_CHANGE">PERCENT_CHANGE</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="val" id="vlabel">Target Price ($)</label>
+          <input id="val" type="number" step="any" placeholder="e.g. 95000" />
+        </div>
+        <button class="btn" type="button" id="add-btn">Add Alert</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+    <div class="twrap mt">
+      <table>
+        <thead><tr><th>Symbol</th><th>Condition</th><th>Computed Target</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="arows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 5: CODE & SETUP -->
+  <section class="panel" id="panel-code">
+    <div class="code">
+      <div class="code-h"><span>JavaScript &mdash; backend/priceChecker.js</span><button class="copy" type="button">Copy</button></div>
+      <pre><code>async function checkAlerts() {
+  const [alerts] = await db.query(
+    "SELECT al.alert_id, al.condition_type, al.target_price, al.percent_change, " +
+    "       a.symbol, a.last_price " +
+    "FROM alerts al JOIN assets a ON a.asset_id = al.asset_id " +
+    "WHERE al.status = 'ACTIVE' AND a.last_price IS NOT NULL"
+  );
+  for (const alert of alerts) {
+    const price = Number(alert.last_price), target = Number(alert.target_price);
+    const goingUp = alert.condition_type === "CROSSES_ABOVE" ||
+      (alert.condition_type === "PERCENT_CHANGE" &amp;&amp; Number(alert.percent_change) &gt; 0);
+    if (!(goingUp ? price &gt;= target : price &lt;= target)) continue;
+    await db.query("UPDATE alerts SET status = 'TRIGGERED' WHERE alert_id = ?", [alert.alert_id]);
+    await db.query("INSERT INTO alert_history (alert_id, triggered_price) VALUES (?, ?)", [alert.alert_id, price]);
+  }
+}</code></pre>
+    </div>
+    <div class="code mt">
+      <div class="code-h"><span>Shell &mdash; Quickstart (README.md)</span><button class="copy" type="button">Copy</button></div>
+      <pre><code>npm install
+npm run db:setup    # runs backend/schema.sql (8 tables &amp; 10 coins)
+npm run typecheck   # strict TypeScript check (tsc)
+npm run dev         # opens http://localhost:3000 with watch mode</code></pre>
+    </div>
+  </section>
+
+  <!-- TAB 6: REQUIREMENTS & TESTING -->
+  <section class="panel" id="panel-testing">
+    <div class="info-note"><strong>Honest Testing Status:</strong> No automated Selenium/unit test suite is committed in the repo. Verification uses <code>npm run typecheck</code> and the manual E2E checklist below.</div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Functional Requirements</h3>
+        <ul class="clean">
+          <li>Register (unique email), login, logout with persistent sessions</li>
+          <li>Public live market feed for 10 tracked USDT pairs</li>
+          <li>Authenticated watchlist CRUD persisted in MySQL</li>
+          <li><code>CROSSES_ABOVE</code>, <code>CROSSES_BELOW</code>, <code>PERCENT_CHANGE</code> alerts</li>
+          <li>Toggle active/inactive, delete own alerts, view history</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Non-Functional Requirements</h3>
+        <ul class="clean">
+          <li><strong>Security:</strong> salted <code>scrypt</code>, <code>httpOnly</code> strict cookies, parameterized SQL</li>
+          <li><strong>Reliability:</strong> <code>busy</code> guard stops overlapping poll ticks</li>
+          <li><strong>Performance:</strong> <code>mysql2</code> pool + 2-min <code>price_ticks</code> pruning</li>
+          <li><strong>Maintainability:</strong> strict TypeScript + clean module boundaries</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-2 mt">
+      <div class="card">
+        <h3>Manual Test Cases (TC-1 to TC-6)</h3>
+        <ul class="clean">
+          <li><strong>TC-1:</strong> Register returns <code>201</code>; duplicate email returns <code>409</code></li>
+          <li><strong>TC-2:</strong> Unauthenticated protected route returns <code>401</code> &amp; redirects</li>
+          <li><strong>TC-3:</strong> Markets table updates every 5 seconds via Binance</li>
+          <li><strong>TC-4:</strong> Watchlist add, duplicate <code>409</code>, delete</li>
+          <li><strong>TC-5:</strong> Percent-change computes baseline &times; (1 + pct/100)</li>
+          <li><strong>TC-6:</strong> Crossing target sets <code>TRIGGERED</code> + inserts <code>alert_history</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Limitation &amp; Conclusion</h3>
+        <p><strong>Limitation (README.md):</strong> The <code>telegram_connections</code> table exists in MySQL, but outbound Telegram message delivery is not yet implemented.</p>
+        <p><strong>Conclusion:</strong> Integrates semantic HTML/CSS/JS, strict TypeScript + Express APIs, live Binance polling, salted session auth, and normalized MySQL storage into one cohesive platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Price Tracker &middot; Web Technology Laboratory</span>
+    <a href="https://github.com/supreethsnm-prog/PriceTracker" target="_blank" rel="noopener noreferrer">github.com/supreethsnm-prog/PriceTracker</a>
+  </div>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll(".tab");
+  const panels = document.querySelectorAll(".panel");
+  function activate(id) {
+    tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === id));
+    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + id));
+  }
+  tabs.forEach(t => t.addEventListener("click", () => activate(t.dataset.tab)));
+  document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => activate(b.dataset.jump)));
+
+  document.querySelectorAll(".code").forEach(box => {
+    const btn = box.querySelector(".copy"), pre = box.querySelector("pre code");
+    if (!btn || !pre) return;
+    btn.onclick = async () => {
+      try { await navigator.clipboard.writeText(pre.textContent); btn.textContent = "Copied"; }
+      catch { btn.textContent = "Select"; }
+      setTimeout(() => btn.textContent = "Copy", 1300);
+    };
+  });
+
+  const assets = [
+    ["BTCUSDT","Bitcoin",88000],["ETHUSDT","Ethereum",2950],["SOLUSDT","Solana",145],
+    ["ZECUSDT","Zcash",420],["WLFIUSDT","World Liberty Financial",0.18],["XRPUSDT","XRP",2.1],
+    ["BNBUSDT","BNB",850],["NEARUSDT","NEAR Protocol",2.5],["HYPEUSDT","Hyperliquid",28],["TRXUSDT","TRON",0.28]
+  ];
+  const alerts = [
+    {id:1,sym:"BTCUSDT",cond:"CROSSES_ABOVE",label:"ABOVE $95,000",target:95000,status:"ACTIVE"},
+    {id:2,sym:"ETHUSDT",cond:"CROSSES_BELOW",label:"BELOW $2,800",target:2800,status:"ACTIVE"},
+    {id:3,sym:"SOLUSDT",cond:"PERCENT_CHANGE",label:"+5% (from $140)",target:150,status:"TRIGGERED"}
+  ];
+  let nid = 4;
+  const fmt = n => "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 6 });
+  const symEl = document.getElementById("sym"), spEl = document.getElementById("sprice"),
+        condEl = document.getElementById("cond"), vlEl = document.getElementById("vlabel"),
+        valEl = document.getElementById("val"), msgEl = document.getElementById("msg"),
+        rowsEl = document.getElementById("arows");
+
+  assets.forEach(([s,n]) => { const o = new Option(`${s} — ${n}`, s); symEl.appendChild(o); });
+  const updPrice = () => { const a = assets.find(x => x[0] === symEl.value); spEl.textContent = a ? fmt(a[2]) : "--"; };
+  const updLabel = () => { const pct = condEl.value === "PERCENT_CHANGE"; vlEl.textContent = pct ? "Percent (%)" : "Target Price ($)"; valEl.placeholder = pct ? "e.g. 5 or -5" : "e.g. 95000"; };
+  symEl.onchange = updPrice; condEl.onchange = updLabel; updPrice(); updLabel();
+
+  function render() {
+    rowsEl.innerHTML = alerts.map(a => `
+      <tr>
+        <td><strong>${a.sym}</strong></td>
+        <td><code>${a.cond}</code></td>
+        <td>${a.label} &rarr; <strong>${fmt(a.target)}</strong></td>
+        <td><span class="pill ${a.status==="TRIGGERED"?"ok":a.status==="INACTIVE"?"warn":"info"}">${a.status}</span></td>
+        <td>
+          ${a.status!=="TRIGGERED"?`<button class="btn-sm" data-t="${a.id}">${a.status==="ACTIVE"?"Pause":"Resume"}</button> `:""}
+          <button class="btn-sm" data-d="${a.id}">Delete</button>
+        </td>
+      </tr>`).join("") || '<tr><td colspan="5" style="text-align:center;">No alerts.</td></tr>';
+    rowsEl.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { const x = alerts.find(i => i.id == b.dataset.t); if (x) x.status = x.status==="ACTIVE"?"INACTIVE":"ACTIVE"; render(); });
+    rowsEl.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const i = alerts.findIndex(x => x.id == b.dataset.d); if (i>=0) alerts.splice(i,1); render(); });
+  }
+  document.getElementById("add-btn").onclick = () => {
+    const a = assets.find(x => x[0] === symEl.value), c = condEl.value, v = Number(valEl.value);
+    if (!a || !v) { msgEl.style.color="#b91c1c"; msgEl.textContent="Enter a valid non-zero number."; return; }
+    let target = v, label = (c==="CROSSES_ABOVE"?"ABOVE ":"BELOW ") + fmt(v);
+    if (c==="PERCENT_CHANGE") { target = a[2]*(1+v/100); label = `${v>0?"+":""}${v}% (from ${fmt(a[2])})`; }
+    if (!(target>0)) { msgEl.style.color="#b91c1c"; msgEl.textContent="Target price must be > 0."; return; }
+    alerts.unshift({id:nid++,sym:a[0],cond:c,label,target,status:"ACTIVE"});
+    valEl.value=""; render();
+    msgEl.style.color="#15803d"; msgEl.textContent=`Added ${a[0]} alert targeting ${fmt(target)}.`;
+  };
+  render();
+</script>
+</body>
+</html>

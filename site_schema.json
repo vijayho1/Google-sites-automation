@@ -1,0 +1,1186 @@
+{
+  "$defs": {
+    "ButtonElement": {
+      "properties": {
+        "type": {
+          "const": "button",
+          "default": "button",
+          "title": "Type",
+          "type": "string"
+        },
+        "name": {
+          "description": "Button display label",
+          "title": "Name",
+          "type": "string"
+        },
+        "link": {
+          "description": "Target destination URL",
+          "title": "Link",
+          "type": "string"
+        },
+        "style": {
+          "$ref": "#/$defs/ButtonStyle",
+          "default": "filled",
+          "description": "Button visual style"
+        }
+      },
+      "required": [
+        "name",
+        "link"
+      ],
+      "title": "ButtonElement",
+      "type": "object"
+    },
+    "ButtonStyle": {
+      "enum": [
+        "filled",
+        "outlined",
+        "text"
+      ],
+      "title": "ButtonStyle",
+      "type": "string"
+    },
+    "CollapsibleElement": {
+      "properties": {
+        "type": {
+          "const": "collapsible",
+          "default": "collapsible",
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "description": "Heading text visible on the collapsible group",
+          "title": "Title",
+          "type": "string"
+        },
+        "content": {
+          "description": "Body text expanded inside the collapsible group",
+          "title": "Content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "content"
+      ],
+      "title": "CollapsibleElement",
+      "type": "object"
+    },
+    "ContentBlockElement": {
+      "description": "Semantic Google Sites Content Block layout element.\nMaps cleanly to layouts 1 through 6 in content_blocks.py.",
+      "properties": {
+        "type": {
+          "const": "content_block",
+          "default": "content_block",
+          "title": "Type",
+          "type": "string"
+        },
+        "layout": {
+          "$ref": "#/$defs/ContentBlockLayout",
+          "description": "Layout archetype (1-6)"
+        },
+        "items": {
+          "description": "Items contained in the layout columns",
+          "items": {
+            "$ref": "#/$defs/ContentBlockItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "heading": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Shortcut heading for layout_1",
+          "title": "Heading"
+        },
+        "body": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Shortcut body for layout_1",
+          "title": "Body"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Shortcut image asset_id for layout_1",
+          "title": "Asset Id"
+        },
+        "image_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Shortcut image path for layout_1",
+          "title": "Image Path"
+        }
+      },
+      "required": [
+        "layout"
+      ],
+      "title": "ContentBlockElement",
+      "type": "object"
+    },
+    "ContentBlockItem": {
+      "properties": {
+        "heading": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Heading text for this block item",
+          "title": "Heading"
+        },
+        "body": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Body text for this block item",
+          "title": "Body"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Asset ID for the image in this item",
+          "title": "Asset Id"
+        },
+        "image_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Resolved or local image path",
+          "title": "Image Path"
+        }
+      },
+      "title": "ContentBlockItem",
+      "type": "object"
+    },
+    "ContentBlockLayout": {
+      "enum": [
+        "image_caption",
+        "two_column_image_caption",
+        "three_images",
+        "three_column_image_caption",
+        "two_column_image_side_caption",
+        "four_column_image_caption"
+      ],
+      "title": "ContentBlockLayout",
+      "type": "string"
+    },
+    "DividerElement": {
+      "properties": {
+        "type": {
+          "const": "divider",
+          "default": "divider",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "title": "DividerElement",
+      "type": "object"
+    },
+    "EmbedCodeElement": {
+      "properties": {
+        "type": {
+          "const": "embed_code",
+          "default": "embed_code",
+          "title": "Type",
+          "type": "string"
+        },
+        "code": {
+          "description": "Raw HTML, CSS, or JS code snippet",
+          "title": "Code",
+          "type": "string"
+        },
+        "height": {
+          "default": 180,
+          "description": "Target pixel height for embed tile",
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "EmbedCodeElement",
+      "type": "object"
+    },
+    "EmbedElement": {
+      "description": "Generic embed element supporting either code or url.",
+      "properties": {
+        "type": {
+          "const": "embed",
+          "default": "embed",
+          "title": "Type",
+          "type": "string"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Raw HTML, CSS, or JS code snippet",
+          "title": "Code"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Target URL to embed",
+          "title": "Url"
+        },
+        "height": {
+          "default": 180,
+          "description": "Target pixel height for embed tile",
+          "title": "Height",
+          "type": "integer"
+        },
+        "whole_page": {
+          "default": true,
+          "description": "Whether to embed whole page or preview",
+          "title": "Whole Page",
+          "type": "boolean"
+        }
+      },
+      "title": "EmbedElement",
+      "type": "object"
+    },
+    "EmbedUrlElement": {
+      "properties": {
+        "type": {
+          "const": "embed_url",
+          "default": "embed_url",
+          "title": "Type",
+          "type": "string"
+        },
+        "url": {
+          "description": "Target URL to embed",
+          "title": "Url",
+          "type": "string"
+        },
+        "whole_page": {
+          "default": true,
+          "description": "Whether to embed whole page or preview",
+          "title": "Whole Page",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "EmbedUrlElement",
+      "type": "object"
+    },
+    "FooterConfig": {
+      "properties": {
+        "text": {
+          "description": "Global footer copyright/information text",
+          "title": "Text",
+          "type": "string"
+        },
+        "style": {
+          "$ref": "#/$defs/SectionShade",
+          "default": "style_3",
+          "description": "Footer background shade"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "FooterConfig",
+      "type": "object"
+    },
+    "FormattingRule": {
+      "properties": {
+        "phrase": {
+          "description": "Exact substring to format within the text box",
+          "title": "Phrase",
+          "type": "string"
+        },
+        "bold": {
+          "default": false,
+          "description": "Apply bold styling",
+          "title": "Bold",
+          "type": "boolean"
+        },
+        "italic": {
+          "default": false,
+          "description": "Apply italic styling",
+          "title": "Italic",
+          "type": "boolean"
+        },
+        "underline": {
+          "default": false,
+          "description": "Apply underline styling",
+          "title": "Underline",
+          "type": "boolean"
+        },
+        "font": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font family name (e.g. 'Roboto')",
+          "title": "Font"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font size in points",
+          "title": "Size"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Color name or hex code",
+          "title": "Color"
+        }
+      },
+      "required": [
+        "phrase"
+      ],
+      "title": "FormattingRule",
+      "type": "object"
+    },
+    "HeaderConfig": {
+      "properties": {
+        "title": {
+          "description": "Page or banner title text",
+          "title": "Title",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/HeaderType",
+          "default": "banner",
+          "description": "Header banner format"
+        },
+        "image": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Local path to banner background image",
+          "title": "Image"
+        },
+        "image_asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Asset ID for banner image",
+          "title": "Image Asset Id"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "HeaderConfig",
+      "type": "object"
+    },
+    "HeaderType": {
+      "enum": [
+        "banner",
+        "cover",
+        "large_banner",
+        "large",
+        "title_only"
+      ],
+      "title": "HeaderType",
+      "type": "string"
+    },
+    "ImageAspectRatio": {
+      "enum": [
+        "uncrop",
+        "fit",
+        "original"
+      ],
+      "title": "ImageAspectRatio",
+      "type": "string"
+    },
+    "ImageCarouselElement": {
+      "properties": {
+        "type": {
+          "const": "image_carousel",
+          "default": "image_carousel",
+          "title": "Type",
+          "type": "string"
+        },
+        "images": {
+          "description": "List of image paths or asset IDs",
+          "items": {
+            "type": "string"
+          },
+          "title": "Images",
+          "type": "array"
+        },
+        "auto_start": {
+          "default": true,
+          "description": "Automatically cycle images",
+          "title": "Auto Start",
+          "type": "boolean"
+        },
+        "speed": {
+          "default": "medium",
+          "description": "Transition speed: slow, medium, fast",
+          "title": "Speed",
+          "type": "string"
+        },
+        "show_dots": {
+          "default": true,
+          "description": "Show pagination dots",
+          "title": "Show Dots",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "images"
+      ],
+      "title": "ImageCarouselElement",
+      "type": "object"
+    },
+    "ImageElement": {
+      "properties": {
+        "type": {
+          "const": "image",
+          "default": "image",
+          "title": "Type",
+          "type": "string"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Semantic asset identifier resolved by AssetManager",
+          "title": "Asset Id"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Local filesystem path to image (legacy/resolved)",
+          "title": "Path"
+        },
+        "aspect_ratio": {
+          "$ref": "#/$defs/ImageAspectRatio",
+          "default": "uncrop",
+          "description": "Aspect ratio mode"
+        },
+        "uncrop": {
+          "default": true,
+          "description": "Legacy flag for uncropping image",
+          "title": "Uncrop",
+          "type": "boolean"
+        },
+        "alt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Alternative text for accessibility and SEO",
+          "title": "Alt"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional caption displayed under image",
+          "title": "Caption"
+        },
+        "link": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional hyperlink when image is clicked",
+          "title": "Link"
+        }
+      },
+      "title": "ImageElement",
+      "type": "object"
+    },
+    "MapElement": {
+      "properties": {
+        "type": {
+          "const": "map",
+          "default": "map",
+          "title": "Type",
+          "type": "string"
+        },
+        "query": {
+          "description": "Location search query (address, city, landmark)",
+          "title": "Query",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "MapElement",
+      "type": "object"
+    },
+    "PageConfig": {
+      "properties": {
+        "name": {
+          "description": "Page title in navigation hierarchy",
+          "title": "Name",
+          "type": "string"
+        },
+        "header": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HeaderConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Header configuration for this page"
+        },
+        "sections": {
+          "description": "Sections on this page",
+          "items": {
+            "$ref": "#/$defs/SectionConfig"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "subpages": {
+          "description": "Nested subpages under this page",
+          "items": {
+            "$ref": "#/$defs/PageConfig"
+          },
+          "title": "Subpages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PageConfig",
+      "type": "object"
+    },
+    "SectionConfig": {
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Human-readable section identifier",
+          "title": "Name"
+        },
+        "shade": {
+          "$ref": "#/$defs/SectionShade",
+          "default": "style_1",
+          "description": "Section background shade"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionShade"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Legacy alias for section shade"
+        },
+        "image_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Background image path for section",
+          "title": "Image Path"
+        },
+        "image_asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Asset ID for background image",
+          "title": "Image Asset Id"
+        },
+        "elements": {
+          "description": "Ordered list of elements in this section",
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "button": "#/$defs/ButtonElement",
+                "collapsible": "#/$defs/CollapsibleElement",
+                "content_block": "#/$defs/ContentBlockElement",
+                "divider": "#/$defs/DividerElement",
+                "embed": "#/$defs/EmbedElement",
+                "embed_code": "#/$defs/EmbedCodeElement",
+                "embed_url": "#/$defs/EmbedUrlElement",
+                "image": "#/$defs/ImageElement",
+                "image_carousel": "#/$defs/ImageCarouselElement",
+                "map": "#/$defs/MapElement",
+                "side_by_side_text": "#/$defs/SideBySideTextElement",
+                "social_links": "#/$defs/SocialLinksElement",
+                "spacer": "#/$defs/SpacerElement",
+                "table_of_contents": "#/$defs/TOCElement",
+                "text": "#/$defs/TextElement",
+                "two_column_text": "#/$defs/SideBySideTextElement",
+                "youtube": "#/$defs/YouTubeElement"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/TextElement"
+              },
+              {
+                "$ref": "#/$defs/ButtonElement"
+              },
+              {
+                "$ref": "#/$defs/EmbedCodeElement"
+              },
+              {
+                "$ref": "#/$defs/EmbedUrlElement"
+              },
+              {
+                "$ref": "#/$defs/EmbedElement"
+              },
+              {
+                "$ref": "#/$defs/ImageElement"
+              },
+              {
+                "$ref": "#/$defs/SideBySideTextElement"
+              },
+              {
+                "$ref": "#/$defs/CollapsibleElement"
+              },
+              {
+                "$ref": "#/$defs/TOCElement"
+              },
+              {
+                "$ref": "#/$defs/SocialLinksElement"
+              },
+              {
+                "$ref": "#/$defs/DividerElement"
+              },
+              {
+                "$ref": "#/$defs/SpacerElement"
+              },
+              {
+                "$ref": "#/$defs/YouTubeElement"
+              },
+              {
+                "$ref": "#/$defs/MapElement"
+              },
+              {
+                "$ref": "#/$defs/ImageCarouselElement"
+              },
+              {
+                "$ref": "#/$defs/ContentBlockElement"
+              }
+            ]
+          },
+          "title": "Elements",
+          "type": "array"
+        }
+      },
+      "title": "SectionConfig",
+      "type": "object"
+    },
+    "SectionShade": {
+      "enum": [
+        "style_1",
+        "style_2",
+        "style_3",
+        "regular",
+        "default",
+        "none"
+      ],
+      "title": "SectionShade",
+      "type": "string"
+    },
+    "SideBySideTextElement": {
+      "properties": {
+        "type": {
+          "default": "side_by_side_text",
+          "enum": [
+            "side_by_side_text",
+            "two_column_text"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "left_text": {
+          "description": "Text for the left column",
+          "title": "Left Text",
+          "type": "string"
+        },
+        "right_text": {
+          "description": "Text for the right column",
+          "title": "Right Text",
+          "type": "string"
+        },
+        "heading_left": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional heading for the left column",
+          "title": "Heading Left"
+        },
+        "heading_right": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional heading for the right column",
+          "title": "Heading Right"
+        }
+      },
+      "required": [
+        "left_text",
+        "right_text"
+      ],
+      "title": "SideBySideTextElement",
+      "type": "object"
+    },
+    "SocialLinksElement": {
+      "properties": {
+        "type": {
+          "const": "social_links",
+          "default": "social_links",
+          "title": "Type",
+          "type": "string"
+        },
+        "links": {
+          "description": "List of profile or external social URLs",
+          "items": {
+            "type": "string"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "size": {
+          "$ref": "#/$defs/SocialSize",
+          "default": "medium",
+          "description": "Icon size"
+        },
+        "shape": {
+          "$ref": "#/$defs/SocialShape",
+          "default": "circle",
+          "description": "Icon shape"
+        },
+        "style": {
+          "$ref": "#/$defs/SocialStyle",
+          "default": "outline",
+          "description": "Icon visual style"
+        }
+      },
+      "required": [
+        "links"
+      ],
+      "title": "SocialLinksElement",
+      "type": "object"
+    },
+    "SocialShape": {
+      "enum": [
+        "circle",
+        "square"
+      ],
+      "title": "SocialShape",
+      "type": "string"
+    },
+    "SocialSize": {
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "title": "SocialSize",
+      "type": "string"
+    },
+    "SocialStyle": {
+      "enum": [
+        "color",
+        "outline",
+        "solid",
+        "black"
+      ],
+      "title": "SocialStyle",
+      "type": "string"
+    },
+    "SpacerElement": {
+      "properties": {
+        "type": {
+          "const": "spacer",
+          "default": "spacer",
+          "title": "Type",
+          "type": "string"
+        },
+        "height": {
+          "default": 40,
+          "description": "Spacer height in pixels",
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "title": "SpacerElement",
+      "type": "object"
+    },
+    "TOCElement": {
+      "properties": {
+        "type": {
+          "const": "table_of_contents",
+          "default": "table_of_contents",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "title": "TOCElement",
+      "type": "object"
+    },
+    "TextElement": {
+      "properties": {
+        "type": {
+          "const": "text",
+          "default": "text",
+          "title": "Type",
+          "type": "string"
+        },
+        "text": {
+          "description": "Full text content to insert",
+          "title": "Text",
+          "type": "string"
+        },
+        "formatting": {
+          "description": "List of substring formatting rules",
+          "items": {
+            "$ref": "#/$defs/FormattingRule"
+          },
+          "title": "Formatting",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "TextElement",
+      "type": "object"
+    },
+    "ThemeConfig": {
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/ThemeName",
+          "default": "vision",
+          "description": "Built-in theme preset"
+        },
+        "color_index": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Palette color index (0-4)",
+          "title": "Color Index"
+        },
+        "custom_hex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Custom hex color code (e.g. '#3b82f6')",
+          "title": "Custom Hex"
+        },
+        "color_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Color name preset",
+          "title": "Color Name"
+        },
+        "font_style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ThemeFontStyle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Typography font style preset"
+        }
+      },
+      "title": "ThemeConfig",
+      "type": "object"
+    },
+    "ThemeFontStyle": {
+      "enum": [
+        "classic",
+        "light",
+        "heavy",
+        "modern",
+        "bold",
+        "capitals"
+      ],
+      "title": "ThemeFontStyle",
+      "type": "string"
+    },
+    "ThemeName": {
+      "enum": [
+        "simple",
+        "aristotle",
+        "diplomat",
+        "vision",
+        "level",
+        "impression"
+      ],
+      "title": "ThemeName",
+      "type": "string"
+    },
+    "YouTubeElement": {
+      "properties": {
+        "type": {
+          "const": "youtube",
+          "default": "youtube",
+          "title": "Type",
+          "type": "string"
+        },
+        "url": {
+          "description": "YouTube video URL or search query",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "YouTubeElement",
+      "type": "object"
+    }
+  },
+  "description": "Universal declarative strict schema for generating complete, multi-page Google Sites with AI",
+  "properties": {
+    "site_name": {
+      "description": "Site branding title displayed top-left",
+      "title": "Site Name",
+      "type": "string"
+    },
+    "theme": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ThemeConfig"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Global theme styling"
+    },
+    "header": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HeaderConfig"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Home page header banner"
+    },
+    "sections": {
+      "description": "Sections on the home page",
+      "items": {
+        "$ref": "#/$defs/SectionConfig"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "pages": {
+      "description": "Multi-page hierarchy",
+      "items": {
+        "$ref": "#/$defs/PageConfig"
+      },
+      "title": "Pages",
+      "type": "array"
+    },
+    "footer": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FooterConfig"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Global site footer"
+    }
+  },
+  "required": [
+    "site_name"
+  ],
+  "title": "GoogleSitesAutomationSchema",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

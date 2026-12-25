@@ -1,0 +1,205 @@
+{
+  "site_name": "Digital Electronics | TWSL Lab",
+  "theme": {
+    "name": "vision",
+    "color_index": 0,
+    "font_style": "classic"
+  },
+  "header": {
+    "title": "DIGITAL ELECTRONICS & DESIGN\nTWSL Activity: Logic Gates & Boolean Simplification",
+    "type": "banner"
+  },
+  "sections": [
+    {
+      "name": "activity_overview",
+      "shade": "style_1",
+      "elements": [
+        {
+          "type": "table_of_contents"
+        },
+        {
+          "type": "side_by_side_text",
+          "heading_left": "📖 Activity Overview & Objectives",
+          "left_text": "Course: Digital Electronics and Design (TWSL Activity).\nFocus: Practical study of basic and universal logic gates (AND, NAND, NOR) and algebraic Boolean expression simplification.\nMethodology: Circuit realization, De Morgan's theorems, truth table verification, and signed 8-bit binary arithmetic using 2's complement.",
+          "heading_right": "🎯 Learning Outcomes",
+          "right_text": "1. Industrial Safety Logic: Design interlocking circuits using basic AND gates.\n2. Universal Gate Synthesis: Implement complex Boolean functions exclusively using NAND and NOR gates.\n3. Boolean Minimization: Reduce hardware gate count and propagation delay using algebraic laws.\n4. Binary Arithmetic: Execute signed binary subtraction with overflow/carry verification."
+        },
+        {
+          "type": "button",
+          "name": "Open Course Portal",
+          "link": "https://sites.google.com/d/13E_WQSWJkzQYOC5v0YyfVwR9lRDN8ndc/p/1U_lvsjuliItt3F6c8RpNXTmIE_tlpZnV/edit",
+          "style": "filled"
+        }
+      ]
+    },
+    {
+      "name": "q1_and_indicator",
+      "shade": "style_2",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Q1: Machine Safety Interlock & Indicator Logic (AND Gate)",
+          "formatting": [
+            {
+              "phrase": "Q1: Machine Safety Interlock & Indicator Logic (AND Gate)",
+              "bold": true,
+              "size": 18
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "path": "assets/generated/and_gate_indicator.png",
+          "aspect_ratio": "uncrop",
+          "alt": "Machine Safety Indicator AND Gate Schematic",
+          "caption": "Figure 1: Machine indicator turns ON only when both Safety Switch (S) and Start Switch (T) are active high."
+        },
+        {
+          "type": "side_by_side_text",
+          "heading_left": "⚙️ Problem Statement & Gate Selection",
+          "left_text": "Problem: A machine indicator should turn ON when both the safety switch (S) and start switch (T) are ON.\n\na) Required Gate: 2-Input AND Gate\nb) Boolean Expression: M = S · T\nwhere M represents the machine indicator status (1 = ON, 0 = OFF).\nPrinciple: The output M is asserted high only if both preconditions (S and T) are concurrently satisfied.",
+          "heading_right": "📊 Truth Table Verification",
+          "right_text": "Safety Switch (S) | Start Switch (T) | Output (M)\n0                  | 0                | 0 (Machine OFF)\n0                  | 1                | 0 (Machine OFF)\n1                  | 0                | 0 (Machine OFF)\n1                  | 1                | 1 (Machine ACTIVE - ON)\n\nSafety Assurance: If either safety guard is open or start switch is released, output remains 0."
+        },
+        {
+          "type": "divider"
+        }
+      ]
+    },
+    {
+      "name": "q2_q3_universal_gates",
+      "shade": "style_1",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Universal Gate Implementations (NAND & NOR Only)",
+          "formatting": [
+            {
+              "phrase": "Universal Gate Implementations (NAND & NOR Only)",
+              "bold": true,
+              "size": 18
+            }
+          ]
+        },
+        {
+          "type": "content_block",
+          "layout": "two_column_image_caption",
+          "items": [
+            {
+              "heading": "Q2: NAND-Only Realization: Y = A(B + C)",
+              "body": "Expansion: Y = AB + AC = ((AB)' · (AC)')'. Realized using 3 two-input NAND gates: G1 = NAND(A, B), G2 = NAND(A, C), and Y = NAND(G1, G2).",
+              "image_path": "assets/generated/nand_universal_impl.png"
+            },
+            {
+              "heading": "Q3: NOR-Only Realization: Y = (A + B)C",
+              "body": "Inversion: Y = ((A + B)' + C')'. Realized using 3 two-input NOR gates: G1 = NOR(A, B), G2 = NOR(C, C) acting as inverter C', and Y = NOR(G1, G2).",
+              "image_path": "assets/generated/nor_universal_impl.png"
+            }
+          ]
+        },
+        {
+          "type": "collapsible",
+          "title": "🔬 Detailed De Morgan's Algebraic Proofs",
+          "content": "• Q2: NAND Implementation Proof:\n  Target: Y = A(B + C) = AB + AC\n  Applying Double Inversion Law: Y = ((AB + AC)')'\n  Applying De Morgan's Law ((X + Y)' = X' · Y'):\n  Y = ((AB)' · (AC)')'\n  Hardware Mapping:\n    - G1 = NAND(A, B) = (AB)'\n    - G2 = NAND(A, C) = (AC)'\n    - Output Gate = NAND(G1, G2) = ((AB)' · (AC)')' = AB + AC = A(B + C)\n\n• Q3: NOR Implementation Proof:\n  Target: Y = (A + B)C\n  Applying Double Inversion Law: Y = (((A + B)C)')'\n  Applying De Morgan's Law ((X · Y)' = X' + Y'):\n  Y = ((A + B)' + C')'\n  Hardware Mapping:\n    - G1 = NOR(A, B) = (A + B)'\n    - G2 = NOR(C, C) = C' (Tied inputs create inverter)\n    - Output Gate = NOR(G1, G2) = ((A + B)' + C')' = (A + B)'' · C'' = (A + B)C"
+        },
+        {
+          "type": "spacer",
+          "height": 20
+        },
+        {
+          "type": "divider"
+        }
+      ]
+    },
+    {
+      "name": "q4_boolean_simplification",
+      "shade": "style_2",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Q4: Boolean Algebraic Law Simplification & Circuit Reduction",
+          "formatting": [
+            {
+              "phrase": "Q4: Boolean Algebraic Law Simplification & Circuit Reduction",
+              "bold": true,
+              "size": 18
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "path": "assets/generated/or_gate_simplified.png",
+          "aspect_ratio": "uncrop",
+          "alt": "Simplified OR Gate Logic Circuit",
+          "caption": "Figure 4: Reduction of 3-term expression into single 2-input OR gate."
+        },
+        {
+          "type": "collapsible",
+          "title": "📐 Step-by-Step Algebraic Simplification Walkthrough",
+          "content": "Given Boolean Expression: Y = A + A'B + AB\n\nStep 1: Commutative Rearrangement\n  Y = A + AB + A'B\n\nStep 2: Factor common variable A\n  Y = A(1 + B) + A'B\n\nStep 3: Dominance Law (1 + B = 1)\n  Y = A(1) + A'B = A + A'B\n\nStep 4: Distributive Law (X + YZ = (X + Y)(X + Z))\n  Here X = A, Y = A', Z = B:\n  Y = (A + A')(A + B)\n\nStep 5: Complement Law (A + A' = 1)\n  Y = 1 · (A + B) = A + B\n\nHardware Conclusion: The original expression required 2 AND gates, 1 NOT gate, and 1 OR gate (4 IC gate inputs). The simplified circuit requires only a single 2-input OR gate!"
+        },
+        {
+          "type": "divider"
+        }
+      ]
+    },
+    {
+      "name": "q5_twos_complement",
+      "shade": "style_1",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Q5: 8-Bit Binary Subtraction using 2's Complement",
+          "formatting": [
+            {
+              "phrase": "Q5: 8-Bit Binary Subtraction using 2's Complement",
+              "bold": true,
+              "size": 18
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "path": "assets/generated/twos_complement_flow.png",
+          "aspect_ratio": "uncrop",
+          "alt": "2's Complement Binary Subtraction Steps",
+          "caption": "Figure 5: Full bitwise subtraction, end carry generation, and positive verification."
+        },
+        {
+          "type": "side_by_side_text",
+          "heading_left": "🔢 Mathematical Step-by-Step Execution",
+          "left_text": "Operation: 11010101₂ - 01100110₂\n\n1. Subtrahend: 01100110₂ (102₁₀)\n2. 1's Complement: 10011001₂ (invert all bits)\n3. 2's Complement: 10011001₂ + 1 = 10011010₂\n4. Add 2's complement of subtrahend to minuend (11010101₂):\n     1 1 0 1 0 1 0 1₂  (213₁₀)\n   + 1 0 0 1 1 0 1 0₂  (-102₁₀)\n   -------------------\n   1 0 1 1 0 1 1 1 1₂  (9-bit raw sum)",
+          "heading_right": "✅ End Carry Analysis & Decimal Proof",
+          "right_text": "• End-Around Carry: A carry-out of 1 is generated from MSB (bit 7).\n• Carry Rule: Discard the carry bit. The generation of a carry indicates that the result is POSITIVE.\n\n• Final Difference: 01101111₂\n\n• Decimal Verification:\n  Minuend: 128 + 64 + 16 + 4 + 1 = 213₁₀\n  Subtrahend: 64 + 32 + 4 + 2 = 102₁₀\n  Expected Difference: 213 - 102 = 111₁₀\n  Calculated Result: 64 + 32 + 8 + 4 + 2 + 1 = 111₁₀  (Verified ✓)"
+        },
+        {
+          "type": "spacer",
+          "height": 30
+        }
+      ]
+    },
+    {
+      "name": "lab_summary_footer",
+      "shade": "style_3",
+      "elements": [
+        {
+          "type": "side_by_side_text",
+          "heading_left": "🎓 Laboratory Submission Details",
+          "left_text": "Course: Digital Electronics and Design\nActivity: TWSL Activity — Study of Basic & Universal Gates & Implementation of Boolean Expression\nSource Reference: ACE Scanner Lab Notebook",
+          "heading_right": "🔗 Live Google Sites Integration",
+          "right_text": "This educational portal was automatically synthesized from scanned engineering notes using the Google Sites Automation Suite."
+        },
+        {
+          "type": "button",
+          "name": "Go to Google Sites Editor",
+          "link": "https://sites.google.com/d/13E_WQSWJkzQYOC5v0YyfVwR9lRDN8ndc/p/1U_lvsjuliItt3F6c8RpNXTmIE_tlpZnV/edit",
+          "style": "filled"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": "Digital Electronics and Design | TWSL Activity Lab Portfolio | KLE Technological University",
+    "style": "style_3"
+  }
+}

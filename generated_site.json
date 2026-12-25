@@ -1,0 +1,200 @@
+{
+  "site_name": "Create an educational website ",
+  "theme": {
+    "name": "simple",
+    "color_index": 0
+  },
+  "header": {
+    "title": "Create an educational website for this electronics project",
+    "type": "banner"
+  },
+  "sections": [
+    {
+      "name": "hero_overview",
+      "shade": "style_1",
+      "elements": [
+        {
+          "type": "table_of_contents"
+        },
+        {
+          "type": "text",
+          "text": "Overview: Create an educational website for this electronics project. Designed specifically for Students, Educators, Researchers.",
+          "formatting": [
+            {
+              "phrase": "Overview:",
+              "bold": true,
+              "italic": false,
+              "underline": false,
+              "color": "blue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "details_section",
+      "shade": "style_2",
+      "elements": [
+        {
+          "type": "divider"
+        },
+        {
+          "type": "text",
+          "text": "Key Focus Areas and Objectives",
+          "formatting": [
+            {
+              "phrase": "Key Focus Areas and Objectives",
+              "bold": true,
+              "italic": false,
+              "underline": false
+            }
+          ]
+        },
+        {
+          "type": "spacer",
+          "height": 30
+        },
+        {
+          "type": "text",
+          "text": "Data Metrics: System Performance & Metrics",
+          "formatting": [
+            {
+              "phrase": "Data Metrics:",
+              "bold": true,
+              "italic": false,
+              "underline": false
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "asset_id": "data_metrics_chart",
+          "path": "/home/vijay/Projects/google-sites-automation/assets/generated/data_metrics_chart.png",
+          "aspect_ratio": "uncrop",
+          "uncrop": true,
+          "alt": "System Performance & Metrics",
+          "caption": "System Performance & Data Metrics"
+        },
+        {
+          "type": "text",
+          "text": "Tinkercad Circuit: Tinkercad Circuit Schematic",
+          "formatting": [
+            {
+              "phrase": "Tinkercad Circuit:",
+              "bold": true,
+              "italic": false,
+              "underline": false,
+              "color": "blue"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "asset_id": "electronics_circuit",
+          "path": "/home/vijay/Projects/google-sites-automation/assets/generated/electronics_circuit.png",
+          "aspect_ratio": "uncrop",
+          "uncrop": true,
+          "alt": "Tinkercad Circuit Schematic",
+          "caption": "Autodesk Tinkercad Circuit: 3 Components, 6 Connections"
+        }
+      ]
+    },
+    {
+      "name": "connect_section",
+      "shade": "style_3",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Connect & Learn More",
+          "formatting": [
+            {
+              "phrase": "Connect & Learn More",
+              "bold": true,
+              "italic": false,
+              "underline": false
+            }
+          ]
+        },
+        {
+          "type": "social_links",
+          "links": [
+            "https://github.com",
+            "https://linkedin.com"
+          ],
+          "size": "medium",
+          "shape": "circle",
+          "style": "outline"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "Syllabus",
+      "header": {
+        "title": "Syllabus - Create an educational website for this electronics project",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "syllabus_intro",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Welcome to the Syllabus section. Explore details below.",
+              "formatting": []
+            }
+          ]
+        }
+      ],
+      "subpages": []
+    },
+    {
+      "name": "Chapters",
+      "header": {
+        "title": "Chapters - Create an educational website for this electronics project",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "chapters_intro",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Welcome to the Chapters section. Explore details below.",
+              "formatting": []
+            }
+          ]
+        }
+      ],
+      "subpages": []
+    },
+    {
+      "name": "Assignments",
+      "header": {
+        "title": "Assignments - Create an educational website for this electronics project",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "assignments_intro",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Welcome to the Assignments section. Explore details below.",
+              "formatting": []
+            }
+          ]
+        }
+      ],
+      "subpages": []
+    }
+  ],
+  "footer": {
+    "text": "\u00a9 2026 Create an educational website for this electronics project. Built with Google Sites Automation.",
+    "style": "style_3"
+  }
+}

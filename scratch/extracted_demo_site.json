@@ -1,0 +1,285 @@
+{
+  "title": "Linear Algebra",
+  "url": "https://sites.google.com/kletech.ac.in/maths540/home",
+  "header": {
+    "title": "",
+    "bg_color": "rgba(0, 0, 0, 0)",
+    "bg_image": "none",
+    "height": 0
+  },
+  "navigation": [
+    {
+      "text": "Linear Algebra",
+      "href": "https://sites.google.com/kletech.ac.in/maths540/home"
+    },
+    {
+      "text": "Home",
+      "href": "https://sites.google.com/kletech.ac.in/maths540/home"
+    },
+    {
+      "text": "CH 1 \u2013 DATA AS VECTORS",
+      "href": "https://sites.google.com/kletech.ac.in/maths540/ch-1-data-as-vectors"
+    },
+    {
+      "text": "CH 2 \u2013 MATRICES AS SYSTEM OPERATORS",
+      "href": "https://sites.google.com/kletech.ac.in/maths540/ch-2-matrices-as-system-operators"
+    },
+    {
+      "text": "CH 3 \u2013 SOLVING SYSTEMS OF LINEAR EQUATIONS",
+      "href": "https://sites.google.com/kletech.ac.in/maths540/ch-3-solving-systems-of-linear-equations"
+    },
+    {
+      "text": "CH 4 \u2013 VECTOR SPACES",
+      "href": "https://sites.google.com/kletech.ac.in/maths540/ch-4-vector-spaces"
+    },
+    {
+      "text": "CH5 - ORTHOGONALITY",
+      "href": "https://sites.google.com/kletech.ac.in/maths540/ch5-orthogonality"
+    },
+    {
+      "text": "CH6 - EIGEN VECTORS",
+      "href": "https://sites.google.com/kletech.ac.in/maths540/ch6-eigen-vectors"
+    },
+    {
+      "text": "CH7 - SINGULAR VALUE DECOMPOSITION",
+      "href": "https://sites.google.com/kletech.ac.in/maths540/ch7-singular-value-decomposition"
+    },
+    {
+      "text": "MINI PROJECT",
+      "href": "https://sites.google.com/kletech.ac.in/maths540/mini-project"
+    },
+    {
+      "text": "More",
+      "href": ""
+    }
+  ],
+  "sections": [
+    {
+      "index": 0,
+      "bg_color": "rgba(0, 0, 0, 0)",
+      "bg_image": null,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "SELF INTRODUCTION",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "85.3333px",
+          "fontWeight": "300",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "paragraphs": [],
+      "buttons": [],
+      "images": [],
+      "embeds": [],
+      "tables": []
+    },
+    {
+      "index": 1,
+      "bg_color": "rgba(0, 0, 0, 0)",
+      "bg_image": null,
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "About Me",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "25.3333px",
+          "fontWeight": "400",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "I am\u00a0 Vijay Hiremath.",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "I\u2019m a student with a strong interest in AI/ML, programming, and mathematical logic.",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "I focus on building practical projects and improving problem-solving skills, not just theory.",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "I am from hubli , Karnataka.",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "href": "#h.5wy8goc5vi2b",
+          "bg_color": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "borderRadius": "0px"
+        }
+      ],
+      "images": [],
+      "embeds": [],
+      "tables": []
+    },
+    {
+      "index": 2,
+      "bg_color": "rgba(0, 0, 0, 0)",
+      "bg_image": null,
+      "headings": [],
+      "paragraphs": [],
+      "buttons": [],
+      "images": [
+        {
+          "src": "https://sites.google.com/sitesv-images-rt/AMxu72vSvbGKwVUNsydd7bzlQ--TbMC3ydbU3yQ_X9JOy7XzcwRUBVANNfLeBGHZs5Qgs0KHICrjmq1-FtyuSagBsxNUqzBae3jO5C-3UU5Djf7qD4y65Tv4WsuK4Kw93q6W5cXpbgrue0dqXtvsid6rCcwZ8uAIe4yCKJi3fZ6q1VOi51Lg2mmdP42oqrc-dEbPU2qtwGdQmeI1iZD-6xEXNMOJP8c_Q210tckS9EL7XcE=w1280",
+          "alt": "",
+          "width": 1154,
+          "height": 480
+        }
+      ],
+      "embeds": [],
+      "tables": []
+    },
+    {
+      "index": 3,
+      "bg_color": "rgba(0, 0, 0, 0)",
+      "bg_image": null,
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "Personal Strengths",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "25.3333px",
+          "fontWeight": "400",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "Strong logical and analytical thinking with a solid foundation in mathematics and programming",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Hands-on problem solver who learns by building real-world projects and debugging systems",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "High technical curiosity in AI/ML, backend development, and system architecture",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Persistent and resilient when facing academic or technical setbacks",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Adaptable across domains, including software development, UI/UX, and social-impact technology",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Goal-oriented with a clear focus on skill growth, project impact, and practical outcomes .",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "href": "#h.xc60yyp78aea",
+          "bg_color": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "borderRadius": "0px"
+        }
+      ],
+      "images": [],
+      "embeds": [],
+      "tables": []
+    },
+    {
+      "index": 4,
+      "bg_color": "rgba(0, 0, 0, 0)",
+      "bg_image": null,
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "Hobbies",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "25.3333px",
+          "fontWeight": "400",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "Coding and building software projects, especially in backend systems and AI/ML",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Solving mathematical and logical problems to strengthen analytical thinking",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Exploring new technologies, frameworks, and developer tools",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Reading books related to technology, logic, and self-improvement",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Playing games , watching movies and travelling across the different places.",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "Participating in hackathons, technical events, and collaborative projects",
+          "fontFamily": "Lato, sans-serif",
+          "fontSize": "14.6667px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "href": "#h.u4qv6fhxj7yl",
+          "bg_color": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "borderRadius": "0px"
+        }
+      ],
+      "images": [],
+      "embeds": [],
+      "tables": []
+    }
+  ],
+  "theme_info": {},
+  "typography": {},
+  "color_palette": [
+    "rgba(0, 0, 0, 0)",
+    "rgb(255, 255, 255)"
+  ]
+}

@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluation-1 — Online Voting Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Roboto+Slab:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-subtle: #efece5;
+  --border: #ddd7cb;
+  --border-strong: #c8c0b0;
+  --ink: #16191e;
+  --ink-muted: #555b66;
+  --ink-subtle: #787f8b;
+  --accent: #0f6b60;
+  --accent-hover: #0a524a;
+  --accent-soft: #e6f2f0;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --code-bg: #141923;
+  --code-header: #1c2432;
+  --code-ink: #e5e9f0;
+  --code-muted: #8b95a7;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(22, 25, 30, 0.05);
+  --shadow-md: 0 10px 28px rgba(22, 25, 30, 0.07);
+  --max-w: 1120px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Roboto Slab", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  background: var(--surface-subtle);
+  color: #1f2937;
+  padding: 0.14em 0.42em;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+/* ---------- Top Navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(246, 244, 239, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #f6f4ef;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links > li {
+  position: relative;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 196px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  padding: 0.35rem;
+  list-style: none;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+.nav-item-dropdown:hover .nav-dropdown,
+.nav-item-dropdown:focus-within .nav-dropdown,
+.nav-item-dropdown.open .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 0.48rem 0.75rem;
+  border-radius: 6px;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-dropdown a:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.nav-dropdown a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.nav-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Layout & Containers ---------- */
+main {
+  flex: 1;
+}
+
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 3rem 0;
+}
+
+.section-tight {
+  padding: 2rem 0;
+}
+
+.section + .section {
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Hero / Page Header ---------- */
+.hero {
+  padding: 4rem 0 3.25rem;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 88% 18%, rgba(15, 107, 96, 0.08), transparent 36%),
+    radial-gradient(circle at 12% 85%, rgba(180, 83, 9, 0.05), transparent 30%),
+    var(--bg);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.page-header {
+  padding: 3rem 0 2.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+}
+
+h2 {
+  font-size: clamp(1.38rem, 2.2vw, 1.78rem);
+}
+
+h3 {
+  font-size: 1.12rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1rem;
+  color: var(--ink-muted);
+}
+
+.lead {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  max-width: 65ch;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+/* ---------- Cards & Grids ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-hover {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stack > * + * {
+  margin-top: 1rem;
+}
+
+/* ---------- Credentials Card (intentionally blank) ---------- */
+.credentials-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.credentials-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.credentials-card-head h2 {
+  font-size: 1.08rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+.status-pill.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.status-pill.info {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.status-pill.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.cred-list {
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.cred-row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  font-size: 0.9rem;
+}
+
+.cred-row dt {
+  color: var(--ink-subtle);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cred-row dd {
+  margin: 0;
+  color: var(--ink);
+  min-height: 1.35em;
+}
+
+.cred-empty {
+  display: inline-block;
+  width: 100%;
+  min-height: 1.35em;
+  border-bottom: 1px dashed var(--border-strong);
+  color: var(--ink-subtle);
+  font-style: italic;
+  font-size: 0.84rem;
+}
+
+p.cred-empty:empty {
+  display: none;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.cred-note {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--ink-subtle);
+}
+
+/* ---------- Chips & Tags ---------- */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.tag.accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(15, 107, 96, 0.2);
+}
+
+/* ---------- Stat Strip ---------- */
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+}
+
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--ink-subtle);
+  margin-top: 0.2rem;
+}
+
+/* ---------- Code Blocks ---------- */
+.code-block {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid #263042;
+  background: var(--code-bg);
+  margin: 1rem 0 0;
+}
+
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--code-header);
+  border-bottom: 1px solid #263042;
+  color: var(--code-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.code-lang {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7dd3c8;
+  font-weight: 600;
+}
+
+.copy-btn {
+  border: 1px solid #354259;
+  background: #232d3f;
+  color: #d8dee9;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.24rem 0.62rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: #2f3c53;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: var(--code-ink);
+  tab-size: 2;
+}
+
+.code-block pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead th {
+  text-align: left;
+  padding: 0.78rem 0.95rem;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 0.76rem 0.95rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-muted);
+  vertical-align: top;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody td strong {
+  color: var(--ink);
+}
+
+.method-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.16rem 0.48rem;
+  border-radius: 5px;
+  letter-spacing: 0.03em;
+}
+
+.method-get { background: #e0f2fe; color: #0369a1; }
+.method-post { background: #dcfce7; color: #15803d; }
+.method-patch { background: #fef3c7; color: #b45309; }
+.method-delete { background: #fee2e2; color: #b91c1c; }
+
+/* ---------- Sub-navigation Tabs (Assignments / Evaluations) ---------- */
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+}
+
+.subnav a {
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+}
+
+.subnav a:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.subnav a.active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+/* ---------- Interactive Demo Boxes ---------- */
+.demo-box {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+}
+
+.demo-box-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.demo-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.85rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field input,
+.field select,
+.field textarea {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  padding: 0.56rem 0.72rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid rgba(15, 107, 96, 0.25);
+  border-color: var(--accent);
+}
+
+.inline-msg {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  display: none;
+}
+
+.inline-msg.show {
+  display: block;
+}
+
+.inline-msg.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.inline-msg.success {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+/* ---------- Architecture Diagram Container ---------- */
+.diagram-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  overflow-x: auto;
+}
+
+/* ---------- Lists ---------- */
+.clean-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--ink-muted);
+}
+
+.clean-list li + li {
+  margin-top: 0.45rem;
+}
+
+.clean-list strong {
+  color: var(--ink);
+}
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--ink-muted);
+  font-size: 0.93rem;
+}
+
+.check-icon {
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.08rem;
+}
+
+/* ---------- Callout ---------- */
+.callout {
+  background: var(--accent-soft);
+  border: 1px solid rgba(15, 107, 96, 0.22);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.15rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.callout.amber {
+  background: var(--amber-soft);
+  border-color: rgba(180, 83, 9, 0.22);
+  border-left-color: var(--amber);
+}
+
+.callout p {
+  margin: 0;
+  color: inherit;
+}
+
+/* ---------- Page Step Footer Nav ---------- */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2.5rem;
+}
+
+/* ---------- Site Footer ---------- */
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.75rem 0;
+  font-size: 0.88rem;
+  color: var(--ink-subtle);
+}
+
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.footer-links a {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 66px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem;
+    padding: 0.85rem 1.25rem 1.1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    background: var(--surface-subtle);
+    margin: 0.2rem 0 0.35rem 0.75rem;
+    display: none;
+  }
+
+  .nav-item-dropdown.open .nav-dropdown {
+    display: block;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cred-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+
+  body { background: #f6f4ef; margin: 0; }
+  .page-header { padding: 2.1rem 0 1.6rem; }
+  .section { padding: 2rem 0; }
+  .embed-note {
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+    padding: 0.9rem 0;
+    font-size: 0.82rem;
+    color: var(--ink-subtle);
+    text-align: center;
+  }
+
+  </style>
+</head>
+<body>
+  <main>
+
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">HTML / CSS / JavaScript</span>
+        <h1>Evaluation-1: Online Voting Portal</h1>
+        <p class="lead">
+          Client-side voting interface featuring nominee cards with live vote counts, a validated voter form
+          (name, email, phone, contestant selection), and case-insensitive duplicate email blocking.
+        </p>
+        
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-3" style="margin-bottom:1.5rem;">
+          <div class="card">
+            <h3>UI</h3>
+            <p style="margin-bottom:0;">Nominee cards with avatar badge, name, and live vote counter updated on every valid submission.</p>
+          </div>
+          <div class="card">
+            <h3>Voter Form</h3>
+            <p style="margin-bottom:0;">Inputs for name, email, 10-digit phone number, contestant dropdown, plus <strong>Vote</strong> and <strong>Reset</strong> actions.</p>
+          </div>
+          <div class="card">
+            <h3>Validation Rule</h3>
+            <p style="margin-bottom:0;">Blocks duplicate emails using a case-insensitive <code>Set</code> check (<code>email.trim().toLowerCase()</code>).</p>
+          </div>
+        </div>
+
+        <div class="demo-box" style="margin-bottom:1.75rem;">
+          <div class="demo-box-header">
+            <h3 style="margin:0;">Interactive Demo &mdash; Live Voting</h3>
+            <span class="status-pill info">Client-side simulation</span>
+          </div>
+
+          <div class="grid-3" id="vote-cards" style="margin-bottom:1.2rem;"></div>
+
+          <form class="demo-form" id="vote-form" novalidate>
+            <div class="field">
+              <label for="v-name">Voter Name</label>
+              <input id="v-name" type="text" placeholder="Enter voter name" />
+            </div>
+            <div class="field">
+              <label for="v-email">Email</label>
+              <input id="v-email" type="email" placeholder="name@example.com" />
+            </div>
+            <div class="field">
+              <label for="v-phone">Phone (10 digits)</label>
+              <input id="v-phone" type="tel" placeholder="9876543210" />
+            </div>
+            <div class="field">
+              <label for="v-contestant">Contestant</label>
+              <select id="v-contestant">
+                <option value="">-- Select nominee --</option>
+                <option value="Candidate A">Candidate A</option>
+                <option value="Candidate B">Candidate B</option>
+                <option value="Candidate C">Candidate C</option>
+              </select>
+            </div>
+            <div class="btn-row" style="grid-column:1 / -1; margin-top:0.2rem;">
+              <button class="btn btn-primary" type="submit">Cast Vote</button>
+              <button class="btn btn-secondary" type="reset">Reset Form</button>
+            </div>
+          </form>
+          <div class="inline-msg" id="vote-msg" role="status"></div>
+        </div>
+
+        <h2>Key Implementation Code</h2>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-lang">JavaScript</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code>const votes = { "Candidate A": 0, "Candidate B": 0, "Candidate C": 0 };
+const votedEmails = new Set();
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = nameInput.value.trim();
+  const emailKey = emailInput.value.trim().toLowerCase();
+  const phone = phoneInput.value.trim();
+  const choice = contestantSelect.value;
+
+  if (!name || !emailKey.includes("@") || !/^\d{10}$/.test(phone) || !choice) {
+    return showMessage("Please fill all fields with a valid email and 10-digit phone.", "error");
+  }
+  if (votedEmails.has(emailKey)) {
+    return showMessage("Duplicate email detected — this voter has already voted.", "error");
+  }
+
+  votedEmails.add(emailKey);
+  votes[choice] += 1;
+  renderCards();
+  showMessage(`Vote recorded for ${choice}.`, "success");
+  form.reset();
+});</code></pre>
+        </div>
+
+        
+      </div>
+    </section>
+  
+  </main>
+  <footer class="embed-note">
+    <div class="container">
+      Web Technology Laboratory Portfolio &middot; Evaluation-1
+    </div>
+  </footer>
+  <script>
+
+document.querySelectorAll(".code-block").forEach((block) => {
+  const btn = block.querySelector(".copy-btn");
+  const code = block.querySelector("pre code");
+  if (!btn || !code) return;
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(code.textContent); btn.textContent = "Copied"; }
+    catch { btn.textContent = "Select & Copy"; }
+    setTimeout(() => (btn.textContent = "Copy"), 1400);
+  });
+});
+
+
+    (function () {
+      const nominees = [
+        { id: "Candidate A", code: "CA", votes: 0 },
+        { id: "Candidate B", code: "CB", votes: 0 },
+        { id: "Candidate C", code: "CC", votes: 0 },
+      ];
+      const votedEmails = new Set();
+      const cardsEl = document.getElementById("vote-cards");
+      const msgEl = document.getElementById("vote-msg");
+      const form = document.getElementById("vote-form");
+
+      function render() {
+        cardsEl.innerHTML = nominees
+          .map(
+            (n) => `
+            <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; padding:1rem;">
+              <div style="display:flex; align-items:center; gap:0.75rem;">
+                <span class="brand-mark" style="background:var(--accent);">${n.code}</span>
+                <div>
+                  <div style="font-weight:700; color:var(--ink);">${n.id}</div>
+                  <div style="font-size:0.8rem; color:var(--ink-subtle);">Nominee</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-serif); font-size:1.45rem; font-weight:700; color:var(--ink); line-height:1;">${n.votes}</div>
+                <div style="font-size:0.75rem; color:var(--ink-subtle);">votes</div>
+              </div>
+            </div>`
+          )
+          .join("");
+      }
+
+      function show(text, type) {
+        msgEl.textContent = text;
+        msgEl.className = "inline-msg show " + type;
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("v-name").value.trim();
+        const email = document.getElementById("v-email").value.trim().toLowerCase();
+        const phone = document.getElementById("v-phone").value.trim();
+        const choice = document.getElementById("v-contestant").value;
+
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\d{10}$/.test(phone) || !choice) {
+          return show("Enter a name, valid email, 10-digit phone number, and select a nominee.", "error");
+        }
+        if (votedEmails.has(email)) {
+          return show("Duplicate email blocked: this email has already cast a vote.", "error");
+        }
+        votedEmails.add(email);
+        nominees.find((n) => n.id === choice).votes += 1;
+        render();
+        show(`Vote recorded for ${choice} (${name}).`, "success");
+        form.reset();
+      });
+
+      form.addEventListener("reset", () => {
+        msgEl.className = "inline-msg";
+      });
+
+      render();
+    })();
+  
+  </script>
+</body>
+</html>

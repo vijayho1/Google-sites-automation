@@ -1,0 +1,556 @@
+{
+  "site_name": "AeroSentinel Robotics",
+  "theme": {
+    "name": "vision",
+    "color_index": 1,
+    "font_style": "modern"
+  },
+  "header": {
+    "title": "AeroSentinel | Autonomous Infrastructure Intelligence",
+    "type": "large_banner",
+    "image": "assets/aerosentinel_banner.png"
+  },
+  "sections": [
+    {
+      "name": "hero_overview",
+      "shade": "style_1",
+      "elements": [
+        {
+          "type": "table_of_contents"
+        },
+        {
+          "type": "text",
+          "text": "Executive Summary: AeroSentinel transforms infrastructure inspection using autonomous drones, edge AI, computer vision, and cloud intelligence.",
+          "formatting": [
+            {
+              "phrase": "Executive Summary:",
+              "bold": true,
+              "color": "blue"
+            },
+            {
+              "phrase": "autonomous drones",
+              "bold": true
+            },
+            {
+              "phrase": "edge AI",
+              "bold": true,
+              "underline": true
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "name": "Explore Platform",
+          "link": "https://example.com/platform",
+          "style": "filled"
+        },
+        {
+          "type": "button",
+          "name": "View GitHub",
+          "link": "https://github.com",
+          "style": "outlined"
+        }
+      ]
+    },
+    {
+      "name": "mission_telemetry",
+      "shade": "style_2",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Live Mission Telemetry",
+          "formatting": [
+            {
+              "phrase": "Live Mission Telemetry",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "embed_code",
+          "height": 220,
+          "code": "<div style=\"font-family:Arial,sans-serif;background:linear-gradient(135deg,#07111f,#10243d);color:#f8fafc;padding:20px;border-radius:14px;border:1px solid #243b55;box-sizing:border-box;width:100%;height:100%;\"><div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;\"><span style=\"font-size:18px;font-weight:700;color:#38bdf8;\">◉ LIVE MISSION TELEMETRY</span><span style=\"background:#10b981;color:#fff;font-size:11px;padding:4px 10px;border-radius:999px;font-weight:700;\">ACTIVE</span></div><div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:10px;\"><div style=\"background:rgba(255,255,255,.06);padding:12px;border-radius:9px;text-align:center;\"><div style=\"font-size:22px;font-weight:700;\">12</div><div style=\"font-size:11px;color:#94a3b8;\">Drone Fleet</div></div><div style=\"background:rgba(255,255,255,.06);padding:12px;border-radius:9px;text-align:center;\"><div style=\"font-size:22px;font-weight:700;\">1,284</div><div style=\"font-size:11px;color:#94a3b8;\">Structures</div></div><div style=\"background:rgba(255,255,255,.06);padding:12px;border-radius:9px;text-align:center;\"><div style=\"font-size:22px;font-weight:700;\">37</div><div style=\"font-size:11px;color:#94a3b8;\">AI Detections</div></div><div style=\"background:rgba(255,255,255,.06);padding:12px;border-radius:9px;text-align:center;\"><div style=\"font-size:22px;font-weight:700;\">82%</div><div style=\"font-size:11px;color:#94a3b8;\">Battery Avg.</div></div><div style=\"background:rgba(255,255,255,.06);padding:12px;border-radius:9px;text-align:center;\"><div style=\"font-size:22px;font-weight:700;\">18ms</div><div style=\"font-size:11px;color:#94a3b8;\">Latency</div></div><div style=\"background:rgba(255,255,255,.06);padding:12px;border-radius:9px;text-align:center;\"><div style=\"font-size:22px;font-weight:700;\">94.7%</div><div style=\"font-size:11px;color:#94a3b8;\">Coverage</div></div></div></div>"
+        }
+      ]
+    },
+    {
+      "name": "system_architecture",
+      "shade": "style_1",
+      "elements": [
+        {
+          "type": "divider"
+        },
+        {
+          "type": "side_by_side_text",
+          "heading_left": "Autonomous Flight",
+          "left_text": "AeroSentinel dynamically generates inspection routes based on infrastructure geometry, mission priority, battery state, and detected anomalies.",
+          "heading_right": "Edge Intelligence",
+          "right_text": "Computer vision models run on the drone or nearby edge hardware to identify cracks, corrosion, thermal anomalies, missing components, and structural damage."
+        },
+        {
+          "type": "image",
+          "path": "assets/aerosentinel_architecture.png",
+          "aspect_ratio": "uncrop",
+          "alt": "AeroSentinel autonomous inspection architecture",
+          "caption": "Figure 1.0: Autonomous Inspection Architecture"
+        },
+        {
+          "type": "collapsible",
+          "title": "Distributed Processing Pipeline",
+          "content": "Drone sensors capture imagery and telemetry. Edge AI performs local inference and anomaly detection before synchronized results are transmitted through 5G, Wi-Fi, or LoRaWAN gateways to cloud infrastructure."
+        }
+      ]
+    },
+    {
+      "name": "core_capabilities",
+      "shade": "style_2",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Core Platform Capabilities",
+          "formatting": [
+            {
+              "phrase": "Core Platform Capabilities",
+              "bold": true,
+              "size": 20
+            }
+          ]
+        },
+        {
+          "type": "collapsible",
+          "title": "Autonomous Route Planning",
+          "content": "Generates optimized inspection paths using site geometry, obstacle information, battery constraints, and inspection priorities."
+        },
+        {
+          "type": "collapsible",
+          "title": "Crack and Corrosion Detection",
+          "content": "Computer vision models identify visible structural defects and assign confidence scores to detected anomalies."
+        },
+        {
+          "type": "collapsible",
+          "title": "Thermal Inspection",
+          "content": "Thermal imagery is analyzed for abnormal temperature patterns across electrical infrastructure, solar installations, and industrial equipment."
+        },
+        {
+          "type": "collapsible",
+          "title": "3D Infrastructure Mapping",
+          "content": "LiDAR and visual data can be combined to construct detailed spatial representations of inspected infrastructure."
+        },
+        {
+          "type": "collapsible",
+          "title": "Fleet Coordination",
+          "content": "Multiple autonomous drones can divide inspection zones and coordinate missions through a centralized fleet management service."
+        },
+        {
+          "type": "collapsible",
+          "title": "Automated Reports",
+          "content": "Inspection findings are automatically organized into structured reports containing images, anomaly locations, confidence scores, and mission metadata."
+        }
+      ]
+    },
+    {
+      "name": "platform_cta",
+      "shade": "style_3",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Safer infrastructure inspection through autonomous intelligence."
+        },
+        {
+          "type": "button",
+          "name": "Technical Documentation",
+          "link": "https://example.com/docs",
+          "style": "filled"
+        },
+        {
+          "type": "button",
+          "name": "Request Demo",
+          "link": "https://example.com/demo",
+          "style": "outlined"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "Engineering Projects",
+      "header": {
+        "title": "Engineering Projects",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "projects_intro",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Selected engineering systems powering the AeroSentinel autonomous inspection platform."
+            }
+          ]
+        },
+        {
+          "name": "project_modules",
+          "shade": "style_2",
+          "elements": [
+            {
+              "type": "side_by_side_text",
+              "heading_left": "Autonomous Navigation Engine",
+              "left_text": "Flight planning and navigation software responsible for generating safe and efficient inspection routes.",
+              "heading_right": "Edge Vision Pipeline",
+              "right_text": "Real-time computer vision pipeline for detecting infrastructure anomalies directly at the edge."
+            },
+            {
+              "type": "side_by_side_text",
+              "heading_left": "Drone Fleet Coordinator",
+              "left_text": "Coordinates multiple drones, mission allocation, battery state, and inspection coverage.",
+              "heading_right": "Digital Infrastructure Twin",
+              "right_text": "Builds spatial representations of inspected structures using LiDAR and visual data."
+            }
+          ]
+        },
+        {
+          "name": "project_cta",
+          "shade": "style_3",
+          "elements": [
+            {
+              "type": "button",
+              "name": "Explore Edge Vision",
+              "link": "https://example.com/edge",
+              "style": "filled"
+            }
+          ]
+        }
+      ],
+      "subpages": [
+        {
+          "name": "Edge Vision Pipeline",
+          "header": {
+            "title": "Edge Vision Pipeline Deep Dive",
+            "type": "large_banner"
+          },
+          "sections": [
+            {
+              "name": "vision_overview",
+              "shade": "style_1",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "The AeroVision edge pipeline processes inspection imagery locally to reduce network bandwidth, improve response time, and enable operation in environments with unreliable connectivity."
+                }
+              ]
+            },
+            {
+              "name": "vision_pipeline",
+              "shade": "style_2",
+              "elements": [
+                {
+                  "type": "side_by_side_text",
+                  "heading_left": "Image Processing",
+                  "left_text": "Camera frames are resized, normalized, filtered, and prepared for inference.",
+                  "heading_right": "AI Inference",
+                  "right_text": "Object detection and segmentation models identify cracks, corrosion, missing components, and thermal anomalies."
+                },
+                {
+                  "type": "embed_code",
+                  "height": 220,
+                  "code": "<pre style=\"background:#0b1220;color:#dbeafe;padding:20px;border-radius:10px;overflow:auto;font-family:monospace;font-size:13px;\">frame = camera.capture()\\nimage = preprocess(frame)\\ndetections = model.predict(image)\\nresults = filter_confidence(detections, threshold=0.75)\\nsync_to_cloud(results)</pre>"
+                }
+              ]
+            },
+            {
+              "name": "model_performance",
+              "shade": "style_3",
+              "elements": [
+                {
+                  "type": "collapsible",
+                  "title": "Model Performance",
+                  "content": "Model: AeroVision-3B | Inference Device: NVIDIA Jetson Orin Nano | Average Inference Time: 87 ms | Detection Precision: 94.2% | Recall: 91.8% | Input Resolution: 1280×720"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Inspection Missions",
+      "header": {
+        "title": "Inspection Missions",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "missions_intro",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Organizations can create autonomous inspection missions, monitor drone progress, and review detected infrastructure anomalies from a centralized dashboard."
+            }
+          ]
+        },
+        {
+          "name": "mission_dashboard",
+          "shade": "style_2",
+          "elements": [
+            {
+              "type": "embed_code",
+              "height": 220,
+              "code": "<div style=\"font-family:Arial,sans-serif;padding:20px;background:#0f172a;color:#f8fafc;border-radius:12px;\"><h3 style=\"color:#38bdf8;margin-top:0;\">MISSION AS-2026-0915</h3><p><b>Location:</b> Solar Farm Alpha</p><p><b>Drone:</b> AS-X4</p><p><b>Flight Time:</b> 27 min</p><p><b>Images Captured:</b> 4,821</p><p><b>Anomalies Found:</b> 13</p><div style=\"margin-top:15px;background:#1e293b;border-radius:8px;height:12px;overflow:hidden;\"><div style=\"width:78%;height:100%;background:#38bdf8;\"></div></div><p style=\"font-size:12px;color:#94a3b8;\">Mission Progress: 78%</p></div>"
+            }
+          ]
+        },
+        {
+          "name": "mission_actions",
+          "shade": "style_3",
+          "elements": [
+            {
+              "type": "button",
+              "name": "Mission Console",
+              "link": "https://example.com/console",
+              "style": "filled"
+            },
+            {
+              "type": "button",
+              "name": "Download Sample Report",
+              "link": "https://example.com/report",
+              "style": "outlined"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Developer Documentation",
+      "header": {
+        "title": "Developer Documentation",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "documentation_overview",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Developer resources for integrating AeroSentinel missions, drones, computer vision services, and edge deployments."
+            }
+          ]
+        },
+        {
+          "name": "documentation_modules",
+          "shade": "style_2",
+          "elements": [
+            {
+              "type": "side_by_side_text",
+              "heading_left": "Getting Started",
+              "left_text": "Deploy the SDK, authenticate with the platform, and create your first inspection mission.",
+              "heading_right": "System Architecture",
+              "right_text": "Understand the relationship between drones, edge gateways, cloud services, and inspection dashboards."
+            },
+            {
+              "type": "side_by_side_text",
+              "heading_left": "Drone API",
+              "left_text": "Programmatically retrieve drone telemetry, battery state, position, and mission status.",
+              "heading_right": "Mission API",
+              "right_text": "Create, update, monitor, and terminate autonomous inspection missions."
+            }
+          ]
+        },
+        {
+          "name": "documentation_cta",
+          "shade": "style_3",
+          "elements": [
+            {
+              "type": "button",
+              "name": "Open API Reference",
+              "link": "https://example.com/api",
+              "style": "filled"
+            }
+          ]
+        }
+      ],
+      "subpages": [
+        {
+          "name": "Mission API",
+          "header": {
+            "title": "Mission API Reference",
+            "type": "banner"
+          },
+          "sections": [
+            {
+              "name": "api_intro",
+              "shade": "style_1",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "The Mission API provides REST endpoints for creating and managing autonomous infrastructure inspection missions."
+                }
+              ]
+            },
+            {
+              "name": "create_mission",
+              "shade": "style_2",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Create Inspection Mission",
+                  "formatting": [
+                    {
+                      "phrase": "Create Inspection Mission",
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "type": "embed_code",
+                  "height": 220,
+                  "code": "<pre style=\"background:#0b1220;color:#dbeafe;padding:20px;border-radius:10px;overflow:auto;font-family:monospace;font-size:13px;\">POST /api/v1/missions\\n\\n{\\n  \"site_id\": \"solar-alpha\",\\n  \"inspection_type\": \"thermal\",\\n  \"priority\": \"high\",\\n  \"drone_count\": 3\\n}</pre>"
+                }
+              ]
+            },
+            {
+              "name": "api_specs",
+              "shade": "style_3",
+              "elements": [
+                {
+                  "type": "collapsible",
+                  "title": "Authentication",
+                  "content": "API requests require a bearer token supplied through the Authorization header."
+                },
+                {
+                  "type": "collapsible",
+                  "title": "Rate Limits",
+                  "content": "Standard applications are limited to 1,000 requests per minute."
+                },
+                {
+                  "type": "collapsible",
+                  "title": "Error Codes",
+                  "content": "400 Invalid Request, 401 Unauthorized, 403 Forbidden, 404 Mission Not Found, 429 Rate Limited, 500 Internal Server Error."
+                },
+                {
+                  "type": "collapsible",
+                  "title": "Webhook Events",
+                  "content": "Mission events include mission.created, mission.started, anomaly.detected, mission.completed, and mission.failed."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Technology Stack",
+      "header": {
+        "title": "Technology Stack",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "flight_stack",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "side_by_side_text",
+              "heading_left": "Flight Systems",
+              "left_text": "PX4 • MAVLink • GPS • LiDAR • IMU",
+              "heading_right": "Edge Computing",
+              "right_text": "NVIDIA Jetson • Python • OpenCV • TensorRT"
+            }
+          ]
+        },
+        {
+          "name": "cloud_stack",
+          "shade": "style_2",
+          "elements": [
+            {
+              "type": "side_by_side_text",
+              "heading_left": "Cloud Infrastructure",
+              "left_text": "Kubernetes • PostgreSQL • Object Storage • REST APIs",
+              "heading_right": "Frontend",
+              "right_text": "React • TypeScript • WebGL • Interactive Maps"
+            }
+          ]
+        },
+        {
+          "name": "connectivity",
+          "shade": "style_3",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Connectivity: 5G • Wi-Fi • LoRaWAN"
+            },
+            {
+              "type": "collapsible",
+              "title": "Why Edge AI?",
+              "content": "Running inference at the edge reduces bandwidth requirements, lowers response latency, enables offline operation, and allows urgent infrastructure anomalies to be detected before data reaches the cloud."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "About AeroSentinel",
+      "header": {
+        "title": "About AeroSentinel",
+        "type": "large_banner"
+      },
+      "sections": [
+        {
+          "name": "mission",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "text",
+              "text": "AeroSentinel is an engineering-focused research platform exploring autonomous robotics, edge AI, computer vision, and distributed systems for infrastructure inspection."
+            }
+          ]
+        },
+        {
+          "name": "engineering_philosophy",
+          "shade": "style_2",
+          "elements": [
+            {
+              "type": "side_by_side_text",
+              "heading_left": "Automation First",
+              "left_text": "Reduce repetitive manual inspection work through autonomous systems.",
+              "heading_right": "Edge First",
+              "right_text": "Process critical information as close to the physical environment as possible."
+            }
+          ]
+        },
+        {
+          "name": "roadmap",
+          "shade": "style_3",
+          "elements": [
+            {
+              "type": "collapsible",
+              "title": "2026 — Prototype",
+              "content": "Build the first autonomous inspection prototype and validate edge vision models."
+            },
+            {
+              "type": "collapsible",
+              "title": "2027 — Multi-Drone Coordination",
+              "content": "Introduce coordinated autonomous missions involving multiple drones."
+            },
+            {
+              "type": "collapsible",
+              "title": "2028 — Infrastructure Deployments",
+              "content": "Expand the platform toward large-scale infrastructure inspection deployments."
+            },
+            {
+              "type": "collapsible",
+              "title": "2029 — Predictive Intelligence",
+              "content": "Use historical inspection data to identify deterioration trends and predict future maintenance requirements."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": "© 2026 AeroSentinel Robotics. Autonomous intelligence for safer infrastructure.",
+    "style": "style_3"
+  }
+}j

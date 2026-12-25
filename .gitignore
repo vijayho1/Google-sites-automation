@@ -1,0 +1,34 @@
+# Browser profiles / Google session data (DO NOT COMMIT)
+browser-data/
+browser_data/
+browser-data-*/
+google_profile/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+credential.json
+credentials.json
+token.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

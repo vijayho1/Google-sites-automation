@@ -1,0 +1,145 @@
+{
+  "site_name": "Alex Mercer | Portfolio",
+  "theme": {
+    "name": "vision",
+    "color_index": 0,
+    "font_style": "classic"
+  },
+  "header": {
+    "title": "Alex Mercer | Senior Full-Stack & AI Systems Architect",
+    "type": "banner"
+  },
+  "sections": [
+    {
+      "name": "hero_overview",
+      "style": "style_1",
+      "elements": [
+        {
+          "type": "table_of_contents"
+        },
+        {
+          "type": "text",
+          "text": "Executive Overview: Building scalable distributed infrastructure, agentic AI pipelines, and enterprise automation engines with sub-millisecond efficiency.",
+          "formatting": [
+            {
+              "phrase": "Executive Overview:",
+              "bold": true,
+              "color": "blue"
+            },
+            {
+              "phrase": "agentic AI pipelines",
+              "bold": true
+            },
+            {
+              "phrase": "sub-millisecond efficiency",
+              "bold": true,
+              "underline": true
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "name": "Explore GitHub Projects",
+          "link": "https://github.com",
+          "style": "filled"
+        },
+        {
+          "type": "button",
+          "name": "Connect on LinkedIn",
+          "link": "https://linkedin.com",
+          "style": "outlined"
+        }
+      ]
+    },
+    {
+      "name": "telemetry_dashboard",
+      "style": "style_2",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Production Cloud Telemetry & Metrics",
+          "formatting": [
+            {
+              "phrase": "Production Cloud Telemetry & Metrics",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "embed_code",
+          "height": 180,
+          "code": "<div style=\"font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(135deg, #090d16 0%, #151d2f 100%); color: #f8fafc; padding: 24px; border-radius: 12px; border: 1px solid #1e293b; box-shadow: 0 10px 30px rgba(0,0,0,0.35);\"><div style=\"display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:16px;\"><div style=\"display:flex; align-items:center; gap:8px;\"><span style=\"background:#0ea5e9; width:10px; height:10px; border-radius:50%; display:inline-block;\"></span><span style=\"font-size:16px; font-weight:700; letter-spacing:0.5px;\">SYSTEM CLOUD INFRASTRUCTURE</span></div><span style=\"background:rgba(16,185,129,0.15); color:#10b981; border:1px solid rgba(16,185,129,0.3); font-size:11px; padding:3px 12px; border-radius:9999px; font-weight:600;\">● 100% OPERATIONAL</span></div><div style=\"display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;\"><div style=\"background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:16px; border-radius:10px; text-align:center;\"><div style=\"font-size:26px; font-weight:800; color:#38bdf8;\">99.995%</div><div style=\"font-size:11px; color:#94a3b8; margin-top:4px; text-transform:uppercase; letter-spacing:0.5px;\">Availability SLA</div></div><div style=\"background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:16px; border-radius:10px; text-align:center;\"><div style=\"font-size:26px; font-weight:800; color:#a855f7;\">&lt; 0.38ms</div><div style=\"font-size:11px; color:#94a3b8; margin-top:4px; text-transform:uppercase; letter-spacing:0.5px;\">P99 Edge Latency</div></div><div style=\"background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:16px; border-radius:10px; text-align:center;\"><div style=\"font-size:26px; font-weight:800; color:#f43f5e;\">2.4M</div><div style=\"font-size:11px; color:#94a3b8; margin-top:4px; text-transform:uppercase; letter-spacing:0.5px;\">Events / Sec</div></div></div></div>"
+        }
+      ]
+    },
+    {
+      "name": "architecture_highlights",
+      "style": "style_1",
+      "elements": [
+        {
+          "type": "divider"
+        },
+        {
+          "type": "text",
+          "text": "Core Architectural Competencies & Projects",
+          "formatting": [
+            {
+              "phrase": "Core Architectural Competencies & Projects",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "side_by_side_text",
+          "heading_left": "⚡ Cloud Architecture",
+          "left_text": "Distributed Kubernetes clusters with multi-region failover and 99.995% availability SLA.",
+          "heading_right": "🚀 AI Pipeline Engine",
+          "right_text": "Sub-millisecond inference routing with autonomous real-time load balancing across edge nodes."
+        },
+        {
+          "type": "collapsible",
+          "title": "⚡ Distributed Autonomous Agent Orchestration",
+          "content": "Engineered autonomous AI swarm architecture capable of code refactoring, self-healing Playwright browser automation, and continuous verification across multi-region clusters."
+        },
+        {
+          "type": "collapsible",
+          "title": "🌐 High-Throughput Microservice Fabric",
+          "content": "Designed gRPC and WebSockets message brokers serving millions of concurrent connections with distributed Redis caching and automated horizontal pod autoscaling."
+        },
+        {
+          "type": "spacer",
+          "height": 40
+        }
+      ]
+    },
+    {
+      "name": "connect_social",
+      "style": "style_3",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Connect with Alex Mercer",
+          "formatting": [
+            {
+              "phrase": "Connect with Alex Mercer",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "social_links",
+          "links": [
+            "https://github.com",
+            "https://linkedin.com",
+            "https://x.com",
+            "https://youtube.com"
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": "© 2026 Alex Mercer • Autonomous Systems & Cloud Architecture. Built with Google Sites Automation.",
+    "style": "style_3"
+  }
+}

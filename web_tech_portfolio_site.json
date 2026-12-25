@@ -1,0 +1,523 @@
+{
+  "site_name": "Web Tech Portfolio",
+  "theme": {
+    "name": "vision",
+    "color_index": 0,
+    "font_style": "classic"
+  },
+  "header": {
+    "title": "Welcome to My Portfolio\nWeb Technology Laboratory",
+    "type": "banner"
+  },
+  "sections": [
+    {
+      "name": "about_credentials",
+      "shade": "style_1",
+      "elements": [
+        {
+          "type": "table_of_contents"
+        },
+        {
+          "type": "text",
+          "text": "About Me & Individual Credentials",
+          "formatting": [
+            {
+              "phrase": "About Me & Individual Credentials",
+              "bold": true,
+              "size": 18
+            }
+          ]
+        },
+        {
+          "type": "embed_code",
+          "height": 205,
+          "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#ffffff;border:1px solid #ddd7cb;border-radius:12px;padding:18px 20px;color:#16191e;\">\n  <div style=\"display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd7cb;padding-bottom:10px;margin-bottom:12px;\">\n    <strong style=\"font-size:15px;\">My Credentials (Empty &mdash; Fill In Later)</strong>\n    <span style=\"background:#fef3c7;color:#b45309;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;\">BLANK</span>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font-size:13px;\">\n    <div><span style=\"color:#6b7280;font-weight:600;\">NAME:</span> <span style=\"display:inline-block;min-width:140px;border-bottom:1px dashed #c8c0b0;\">&nbsp;</span></div>\n    <div><span style=\"color:#6b7280;font-weight:600;\">SRN / USN:</span> <span style=\"display:inline-block;min-width:140px;border-bottom:1px dashed #c8c0b0;\">&nbsp;</span></div>\n    <div><span style=\"color:#6b7280;font-weight:600;\">DEPARTMENT:</span> <span style=\"display:inline-block;min-width:120px;border-bottom:1px dashed #c8c0b0;\">&nbsp;</span></div>\n    <div><span style=\"color:#6b7280;font-weight:600;\">DIVISION:</span> <span style=\"display:inline-block;min-width:130px;border-bottom:1px dashed #c8c0b0;\">&nbsp;</span></div>\n    <div><span style=\"color:#6b7280;font-weight:600;\">SEMESTER:</span> <span style=\"display:inline-block;min-width:130px;border-bottom:1px dashed #c8c0b0;\">&nbsp;</span></div>\n    <div><span style=\"color:#6b7280;font-weight:600;\">INSTITUTION:</span> <span style=\"display:inline-block;min-width:120px;border-bottom:1px dashed #c8c0b0;\">&nbsp;</span></div>\n    <div><span style=\"color:#6b7280;font-weight:600;\">EMAIL:</span> <span style=\"display:inline-block;min-width:140px;border-bottom:1px dashed #c8c0b0;\">&nbsp;</span></div>\n    <div><span style=\"color:#6b7280;font-weight:600;\">CONTACT:</span> <span style=\"display:inline-block;min-width:135px;border-bottom:1px dashed #c8c0b0;\">&nbsp;</span></div>\n    <div><span style=\"color:#6b7280;font-weight:600;\">GITHUB:</span> <span style=\"display:inline-block;min-width:135px;border-bottom:1px dashed #c8c0b0;\">&nbsp;</span></div>\n    <div><span style=\"color:#6b7280;font-weight:600;\">LINKEDIN:</span> <span style=\"display:inline-block;min-width:130px;border-bottom:1px dashed #c8c0b0;\">&nbsp;</span></div>\n  </div>\n</div>"
+        },
+        {
+          "type": "text",
+          "text": "Personal Bio: (Left blank for now — add your introduction, academic interests, and extracurriculars in Google Sites after generating.)"
+        }
+      ]
+    },
+    {
+      "name": "welcome_overview",
+      "shade": "style_2",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Web technology is how modern websites and web applications are structured, styled, made interactive, and connected to data. This portfolio brings together my hands-on work from the Web Technology Laboratory, including conceptual learnings, four graded evaluations, skills, and the open-ended project: Price Tracker.",
+          "formatting": [
+            {
+              "phrase": "Web Technology Laboratory",
+              "bold": true
+            },
+            {
+              "phrase": "Price Tracker",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "side_by_side_text",
+          "heading_left": "Technologies Explored",
+          "left_text": "• Frontend: HTML5, CSS3, JavaScript, TypeScript, React\n• Backend: Node.js, Express.js, node:crypto\n• Database: MySQL (InnoDB, mysql2)\n• External API: Binance Public Spot Ticker API",
+          "heading_right": "What You Will Find Here",
+          "right_text": "• Learnings: Short conceptual notes ready for reviews and vivas\n• Assignments: 4 evaluations from HTML/JS forms to Node.js, TypeScript, and React\n• Skills: Stack overview mapped directly to Price Tracker\n• Openended-Project: Full Price Tracker architecture, API, DB schema & preview"
+        }
+      ]
+    },
+    {
+      "name": "featured_project",
+      "shade": "style_1",
+      "elements": [
+        {
+          "type": "divider"
+        },
+        {
+          "type": "text",
+          "text": "Featured Open-Ended Project: Price Tracker",
+          "formatting": [
+            {
+              "phrase": "Featured Open-Ended Project: Price Tracker",
+              "bold": true,
+              "size": 18
+            }
+          ]
+        },
+        {
+          "type": "embed_code",
+          "height": 155,
+          "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#122625 0%,#0f6b60 100%);color:#f6f4ef;padding:20px 22px;border-radius:12px;\">\n  <div style=\"display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.16);padding-bottom:10px;margin-bottom:14px;\">\n    <span style=\"font-size:14px;font-weight:700;letter-spacing:0.04em;\">PRICE TRACKER &mdash; PROJECT SNAPSHOT</span>\n    <span style=\"background:rgba(255,255,255,0.16);font-size:10.5px;padding:3px 10px;border-radius:999px;font-weight:600;\">Node.js + TS + Express + MySQL</span>\n  </div>\n  <div style=\"display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center;\">\n    <div style=\"background:rgba(255,255,255,0.10);padding:12px;border-radius:8px;\"><div style=\"font-size:24px;font-weight:800;\">7</div><div style=\"font-size:11px;opacity:.85;text-transform:uppercase;\">Frontend Pages</div></div>\n    <div style=\"background:rgba(255,255,255,0.10);padding:12px;border-radius:8px;\"><div style=\"font-size:24px;font-weight:800;\">12</div><div style=\"font-size:11px;opacity:.85;text-transform:uppercase;\">REST Endpoints</div></div>\n    <div style=\"background:rgba(255,255,255,0.10);padding:12px;border-radius:8px;\"><div style=\"font-size:24px;font-weight:800;\">8</div><div style=\"font-size:11px;opacity:.85;text-transform:uppercase;\">MySQL Tables</div></div>\n    <div style=\"background:rgba(255,255,255,0.10);padding:12px;border-radius:8px;\"><div style=\"font-size:24px;font-weight:800;\">10</div><div style=\"font-size:11px;opacity:.85;text-transform:uppercase;\">Crypto Pairs</div></div>\n  </div>\n</div>"
+        },
+        {
+          "type": "image",
+          "path": "assets/generated/pricetracker_bg.png",
+          "aspect_ratio": "uncrop",
+          "alt": "Price Tracker market chart illustration",
+          "caption": "Price Tracker — Real-time cryptocurrency monitoring & alert platform."
+        },
+        {
+          "type": "button",
+          "name": "Open PriceTracker on GitHub",
+          "link": "https://github.com/supreethsnm-prog/PriceTracker",
+          "style": "filled"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "Learnings",
+      "header": {
+        "title": "Learnings\nConceptual Notes & Code Snippets",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "learnings_frontend",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "text",
+              "text": "HTML5: Built semantic page structures, accessible form labels, input controls, and validation hooks (novalidate, error/output containers) for multi-field portals.",
+              "formatting": [
+                {
+                  "phrase": "HTML5:",
+                  "bold": true
+                }
+              ]
+            },
+            {
+              "type": "embed_code",
+              "height": 155,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">HTML</span><span>Semantic Form</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">&lt;form id=&quot;bookingForm&quot; novalidate&gt;\n  &lt;label for=&quot;customerName&quot;&gt;Customer Name&lt;/label&gt;\n  &lt;input id=&quot;customerName&quot; type=&quot;text&quot; placeholder=&quot;Enter your name&quot; required /&gt;\n  &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;\n&lt;/form&gt;\n&lt;p id=&quot;error&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;</pre></div>"
+            },
+            {
+              "type": "text",
+              "text": "CSS3: Styled cards, forms, tables, and navigation tabs using the box model (box-sizing: border-box), Flexbox/Grid, CSS variables, and hover/active states.",
+              "formatting": [
+                {
+                  "phrase": "CSS3:",
+                  "bold": true
+                }
+              ]
+            },
+            {
+              "type": "embed_code",
+              "height": 170,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">CSS</span><span>Layout &amp; Active State</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">.card {\n  box-sizing: border-box;\n  padding: 1.25rem;\n  border-radius: 10px;\n}\n.nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }\n.nav-tabs button.active { background: #0f6b60; color: #ffffff; }</pre></div>"
+            },
+            {
+              "type": "text",
+              "text": "JavaScript: Handled DOM queries, submit/click events, preventDefault(), fetch() API calls, and array helpers (.map(), .filter(), .find()).",
+              "formatting": [
+                {
+                  "phrase": "JavaScript:",
+                  "bold": true
+                }
+              ]
+            },
+            {
+              "type": "embed_code",
+              "height": 200,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">JavaScript</span><span>Reusable API Helper</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">async function api(method, url, body) {\n  const response = await fetch(url, {\n    method,\n    headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },\n    body: body ? JSON.stringify(body) : undefined,\n  });\n  const data = await response.json();\n  if (!response.ok) throw new Error(data.error);\n  return data;\n}</pre></div>"
+            }
+          ]
+        },
+        {
+          "name": "learnings_backend_react",
+          "shade": "style_2",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Node.js, Express & TypeScript: Created REST endpoints (GET, POST, PATCH, DELETE) with JSON middleware, parameterized MySQL queries, and strict TypeScript types.",
+              "formatting": [
+                {
+                  "phrase": "Node.js, Express & TypeScript:",
+                  "bold": true
+                }
+              ]
+            },
+            {
+              "type": "embed_code",
+              "height": 210,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">TypeScript</span><span>Scoped Alert Delete</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">type ConditionType = &quot;CROSSES_ABOVE&quot; | &quot;CROSSES_BELOW&quot; | &quot;PERCENT_CHANGE&quot;;\n\napp.delete(&quot;/api/alerts/:id&quot;, requireLogin, async (req: Request, res: Response) =&gt; {\n  const [result] = await db.query&lt;ResultSetHeader&gt;(\n    &quot;DELETE FROM alerts WHERE alert_id = ? AND user_id = ?&quot;,\n    [req.params.id, res.locals.user.user_id]\n  );\n  if (result.affectedRows === 0) res.status(404).json({ error: &quot;Alert not found&quot; });\n  else res.json({ message: &quot;Alert deleted&quot; });\n});</pre></div>"
+            },
+            {
+              "type": "text",
+              "text": "React.js: Built multi-view UIs with useState, controlled inputs, props lifted across components, keyed .map() rendering, and client-side routing.",
+              "formatting": [
+                {
+                  "phrase": "React.js:",
+                  "bold": true
+                }
+              ]
+            },
+            {
+              "type": "embed_code",
+              "height": 175,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">JSX</span><span>Keyed Table Component</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">function BookingList({ bookings }) {\n  return (\n    &lt;table&gt;&lt;tbody&gt;\n      {bookings.map((b) =&gt; (\n        &lt;tr key={b.id}&gt;&lt;td&gt;{b.riderName}&lt;/td&gt;&lt;td&gt;{b.cabType}&lt;/td&gt;&lt;/tr&gt;\n      ))}\n    &lt;/tbody&gt;&lt;/table&gt;\n  );\n}</pre></div>"
+            },
+            {
+              "type": "text",
+              "text": "MySQL & Security: Normalized InnoDB tables with foreign keys, composite primary keys, random salts + crypto.scrypt password hashing, and httpOnly strict session cookies.",
+              "formatting": [
+                {
+                  "phrase": "MySQL & Security:",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Assignments",
+      "header": {
+        "title": "Assignments\nLab Evaluations Overview",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "assignments_overview",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A collection of hands-on web development exercises progressing from HTML/CSS/JavaScript forms and validation to Node.js/Express APIs, TypeScript typed record management, and React state-driven UIs."
+            },
+            {
+              "type": "embed_code",
+              "height": 195,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border:1px solid #ddd7cb;border-radius:10px;overflow-x:auto;background:#ffffff;\"><table style=\"width:100%;border-collapse:collapse;\"><thead><tr><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Evaluation</th><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Topic</th><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Core Stack</th></tr></thead><tbody><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>Evaluation-1</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Online Voting Portal (duplicate email blocking)</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">HTML5, CSS3, JavaScript DOM</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>Evaluation-2</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Food Delivery REST API (/orders CRUD & search)</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Node.js, Express.js</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>Evaluation-3</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Typed Delivery Record Manager</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">TypeScript Interfaces & Arrays</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>Evaluation-4</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Cab Booking Application (fare estimator)</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">React.js (useState)</td></tr></tbody></table></div>"
+            },
+            {
+              "type": "text",
+              "text": "Foundational Exercise: Online Car Rental Booking Portal (HTML Form)",
+              "formatting": [
+                {
+                  "phrase": "Foundational Exercise: Online Car Rental Booking Portal (HTML Form)",
+                  "bold": true
+                }
+              ]
+            },
+            {
+              "type": "embed_code",
+              "height": 250,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">HTML</span><span>Car Rental Form</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">&lt;form id=&quot;bookingForm&quot; novalidate&gt;\n  &lt;label for=&quot;name&quot;&gt;Customer Name:&lt;/label&gt;\n  &lt;input type=&quot;text&quot; id=&quot;name&quot; placeholder=&quot;Enter your name&quot; /&gt;\n  &lt;label for=&quot;contact&quot;&gt;Contact Number:&lt;/label&gt;\n  &lt;input type=&quot;tel&quot; id=&quot;contact&quot; placeholder=&quot;10-digit mobile number&quot; /&gt;\n  &lt;label for=&quot;carModel&quot;&gt;Car Model:&lt;/label&gt;\n  &lt;select id=&quot;carModel&quot;&gt;\n    &lt;option value=&quot;Sedan&quot;&gt;Sedan (₹1,500 / day)&lt;/option&gt;\n    &lt;option value=&quot;SUV&quot;&gt;SUV (₹2,500 / day)&lt;/option&gt;\n  &lt;/select&gt;\n  &lt;label for=&quot;duration&quot;&gt;Rental Duration (days):&lt;/label&gt;\n  &lt;input type=&quot;number&quot; id=&quot;duration&quot; min=&quot;1&quot; /&gt;\n  &lt;button type=&quot;submit&quot;&gt;Book Car&lt;/button&gt;\n&lt;/form&gt;</pre></div>"
+            }
+          ]
+        }
+      ],
+      "subpages": [
+        {
+          "name": "Evaluation-1",
+          "header": {
+            "title": "Evaluation-1\nOnline Voting Portal",
+            "type": "banner"
+          },
+          "sections": [
+            {
+              "name": "eval1_body",
+              "shade": "style_1",
+              "elements": [
+                {
+                  "type": "side_by_side_text",
+                  "heading_left": "UI & Voter Form",
+                  "left_text": "• Nominee cards with live vote counts\n• Voter form: name, email, 10-digit phone, contestant selection\n• Vote and Reset actions",
+                  "heading_right": "Validation Rule",
+                  "right_text": "• Blocks duplicate emails using a case-insensitive Set check\n• Validates email format and 10-digit mobile number before updating vote totals"
+                },
+                {
+                  "type": "embed_code",
+                  "height": 235,
+                  "code": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style>\n*{box-sizing:border-box;font-family:Inter,system-ui,sans-serif;}\nbody{margin:0;padding:14px;background:#f6f4ef;color:#16191e;}\n.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}\n.c{background:#fff;border:1px solid #ddd7cb;border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;}\n.form{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;background:#fff;border:1px solid #ddd7cb;border-radius:8px;padding:12px;}\ninput,select{padding:7px 9px;border:1px solid #c8c0b0;border-radius:6px;font-size:12.5px;width:100%;}\nbutton{padding:8px 14px;border:none;border-radius:6px;font-weight:600;cursor:pointer;font-size:12.5px;}\n.p{background:#0f6b60;color:#fff;}.s{background:#efece5;color:#16191e;}\n.msg{margin-top:8px;font-size:12.5px;font-weight:600;}\n</style></head><body>\n<div class=\"cards\" id=\"cards\"></div>\n<form class=\"form\" id=\"f\" novalidate>\n  <input id=\"n\" placeholder=\"Voter Name\">\n  <input id=\"e\" type=\"email\" placeholder=\"Email (duplicates blocked)\">\n  <input id=\"ph\" placeholder=\"10-digit phone\">\n  <select id=\"ch\"><option value=\"\">-- Select nominee --</option><option>Candidate A</option><option>Candidate B</option><option>Candidate C</option></select>\n  <div style=\"grid-column:1/-1;display:flex;gap:8px;\"><button class=\"p\" type=\"submit\">Cast Vote</button><button class=\"s\" type=\"reset\">Reset</button></div>\n</form>\n<div class=\"msg\" id=\"m\"></div>\n<script>\nconst list=[{id:\"Candidate A\",v:0},{id:\"Candidate B\",v:0},{id:\"Candidate C\",v:0}];\nconst seen=new Set();\nconst render=()=>document.getElementById(\"cards\").innerHTML=list.map(x=>`<div class=\"c\"><strong>${x.id}</strong><span style=\"font-size:18px;font-weight:800;color:#0f6b60;\">${x.v}</span></div>`).join(\"\");\nrender();\ndocument.getElementById(\"f\").addEventListener(\"submit\",ev=>{\n  ev.preventDefault();\n  const n=document.getElementById(\"n\").value.trim(),e=document.getElementById(\"e\").value.trim().toLowerCase(),ph=document.getElementById(\"ph\").value.trim(),ch=document.getElementById(\"ch\").value,m=document.getElementById(\"m\");\n  if(!n||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(e)||!/^\\d{10}$/.test(ph)||!ch){m.style.color=\"#b91c1c\";m.textContent=\"Enter name, valid email, 10-digit phone, and nominee.\";return;}\n  if(seen.has(e)){m.style.color=\"#b91c1c\";m.textContent=\"Duplicate email blocked.\";return;}\n  seen.add(e);list.find(x=>x.id===ch).v++;render();m.style.color=\"#15803d\";m.textContent=\"Vote recorded for \"+ch+\".\";ev.target.reset();\n});\n</script></body></html>"
+                },
+                {
+                  "type": "embed_code",
+                  "height": 190,
+                  "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">JavaScript</span><span>Vote Handler</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">const votedEmails = new Set();\nform.addEventListener(&quot;submit&quot;, (e) =&gt; {\n  e.preventDefault();\n  const emailKey = emailInput.value.trim().toLowerCase();\n  if (votedEmails.has(emailKey)) return showError(&quot;Duplicate email blocked&quot;);\n  votedEmails.add(emailKey);\n  votes[choice] += 1;\n  renderCards();\n});</pre></div>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Evaluation-2",
+          "header": {
+            "title": "Evaluation-2\nFood Delivery REST API",
+            "type": "banner"
+          },
+          "sections": [
+            {
+              "name": "eval2_body",
+              "shade": "style_1",
+              "elements": [
+                {
+                  "type": "embed_code",
+                  "height": 195,
+                  "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border:1px solid #ddd7cb;border-radius:10px;overflow-x:auto;background:#ffffff;\"><table style=\"width:100%;border-collapse:collapse;\"><thead><tr><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Method</th><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Endpoint</th><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Purpose</th></tr></thead><tbody><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#dcfce7;color:#15803d;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">POST</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/orders</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Add order (customerName, foodType, quantity, cost, deliveryAddress)</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#e0f2fe;color:#0369a1;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">GET</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/orders</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">List all stored orders</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#e0f2fe;color:#0369a1;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">GET</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/orders/search?q=</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Filter orders case-insensitively</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#fee2e2;color:#b91c1c;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">DELETE</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/orders/:id</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Cancel an order by orderId</td></tr></tbody></table></div>"
+                },
+                {
+                  "type": "embed_code",
+                  "height": 270,
+                  "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">JavaScript</span><span>Express Server</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">const express = require(&quot;express&quot;);\nconst app = express();\napp.use(express.json());\nlet orders = [], nextId = 1;\n\napp.get(&quot;/orders&quot;, (req, res) =&gt; res.json(orders));\napp.get(&quot;/orders/search&quot;, (req, res) =&gt; {\n  const q = String(req.query.q || &quot;&quot;).toLowerCase();\n  res.json(orders.filter((o) =&gt; o.foodType.toLowerCase().includes(q)));\n});\napp.post(&quot;/orders&quot;, (req, res) =&gt; {\n  const order = { orderId: nextId++, ...req.body, status: &quot;Placed&quot; };\n  orders.push(order);\n  res.status(201).json(order);\n});\napp.delete(&quot;/orders/:id&quot;, (req, res) =&gt; {\n  orders = orders.filter((o) =&gt; o.orderId !== Number(req.params.id));\n  res.json({ deletedId: Number(req.params.id) });\n});</pre></div>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Evaluation-3",
+          "header": {
+            "title": "Evaluation-3\nTypeScript Delivery Records",
+            "type": "banner"
+          },
+          "sections": [
+            {
+              "name": "eval3_body",
+              "shade": "style_1",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Demonstrates TypeScript interfaces, readonly identifiers, typed arrays, object destructuring, and immutable array filtering helpers."
+                },
+                {
+                  "type": "embed_code",
+                  "height": 260,
+                  "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">TypeScript</span><span>DeliveryRecord Manager</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">interface DeliveryRecord {\n  readonly id: number;\n  customer: string;\n  item: string;\n  amount: number;\n}\nlet records: DeliveryRecord[] = [\n  { id: 1, customer: &quot;Aarav&quot;, item: &quot;Veg Bowl&quot;, amount: 180 },\n  { id: 2, customer: &quot;Diya&quot;, item: &quot;Paneer Wrap&quot;, amount: 140 }\n];\nfunction addRecord(id: number, customer: string, item: string, amount: number): void {\n  records.push({ id, customer, item, amount });\n}\nfunction deleteRecord(id: number): void {\n  records = records.filter((r) =&gt; r.id !== id);\n}</pre></div>"
+                },
+                {
+                  "type": "embed_code",
+                  "height": 120,
+                  "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">Output</span><span>Console Output</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">#1 | Aarav | Veg Bowl | ₹180\n#2 | Diya | Paneer Wrap | ₹140\n#3 | Rohan | Cold Coffee | ₹110\nAfter deleting #2: 2 record(s) remaining</pre></div>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Evaluation-4",
+          "header": {
+            "title": "Evaluation-4\nReact Cab Booking App",
+            "type": "banner"
+          },
+          "sections": [
+            {
+              "name": "eval4_body",
+              "shade": "style_1",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Controlled React form using useState for rider name, cab category (Mini, Sedan, SUV), and minimum 1-day duration with live fare calculation (ratePerDay * days) and booking summary table."
+                },
+                {
+                  "type": "embed_code",
+                  "height": 220,
+                  "code": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style>\n*{box-sizing:border-box;font-family:Inter,system-ui,sans-serif;}\nbody{margin:0;padding:14px;background:#f6f4ef;color:#16191e;}\n.form{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#fff;border:1px solid #ddd7cb;border-radius:8px;padding:12px;margin-bottom:10px;}\ninput,select{padding:7px 9px;border:1px solid #c8c0b0;border-radius:6px;font-size:12.5px;width:100%;}\nbutton{grid-column:1/-1;padding:8px 14px;border:none;border-radius:6px;background:#0f6b60;color:#fff;font-weight:600;cursor:pointer;}\ntable{width:100%;border-collapse:collapse;background:#fff;border:1px solid #ddd7cb;border-radius:8px;overflow:hidden;font-size:12.5px;}\nth,td{padding:7px 10px;text-align:left;border-bottom:1px solid #e7e2d8;}th{background:#efece5;font-size:11px;text-transform:uppercase;}\n</style></head><body>\n<form class=\"form\" id=\"f\">\n  <input id=\"n\" placeholder=\"Rider name\" required>\n  <select id=\"t\"><option value=\"Mini\">Mini (&#8377;250/day)</option><option value=\"Sedan\">Sedan (&#8377;400/day)</option><option value=\"SUV\">SUV (&#8377;600/day)</option></select>\n  <input id=\"d\" type=\"number\" min=\"1\" value=\"1\" required>\n  <div id=\"fare\" style=\"padding:7px 10px;background:#e6f2f0;color:#0f6b60;border-radius:6px;font-weight:700;\">&#8377;250</div>\n  <button type=\"submit\">Book Cab</button>\n</form>\n<table><thead><tr><th>Rider</th><th>Cab</th><th>Days</th><th>Total</th></tr></thead><tbody id=\"rows\"><tr><td colspan=\"4\" style=\"color:#6b7280;text-align:center;\">No bookings yet.</td></tr></tbody></table>\n<script>\nconst R={Mini:250,Sedan:400,SUV:600},rows=[];\nconst upd=()=>document.getElementById(\"fare\").textContent=\"₹\"+(R[document.getElementById(\"t\").value]*Math.max(1,parseInt(document.getElementById(\"d\").value,10)||1));\ndocument.getElementById(\"t\").onchange=upd;document.getElementById(\"d\").oninput=upd;\ndocument.getElementById(\"f\").onsubmit=e=>{\n  e.preventDefault();const n=document.getElementById(\"n\").value.trim(),t=document.getElementById(\"t\").value,d=Math.max(1,parseInt(document.getElementById(\"d\").value,10)||1);\n  if(!n)return;rows.push({n,t,d,tot:R[t]*d});\n  document.getElementById(\"rows\").innerHTML=rows.map(b=>`<tr><td>${b.n.replace(/[<>&]/g,\"\")}</td><td>${b.t}</td><td>${b.d}</td><td><strong>₹${b.tot}</strong></td></tr>`).join(\"\");\n  e.target.reset();upd();\n};\n</script></body></html>"
+                },
+                {
+                  "type": "embed_code",
+                  "height": 200,
+                  "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">JSX</span><span>App.jsx</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">const RATES = { Mini: 250, Sedan: 400, SUV: 600 };\nexport default function App() {\n  const [riderName, setRiderName] = useState(&quot;&quot;);\n  const [cabType, setCabType] = useState(&quot;Mini&quot;);\n  const [days, setDays] = useState(1);\n  const [bookings, setBookings] = useState([]);\n  const estimatedFare = RATES[cabType] * Math.max(1, Number(days) || 1);\n  // Submit appends booking and clears controlled inputs\n}</pre></div>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Skills",
+      "header": {
+        "title": "Skills\nTechnical Stack & Capabilities",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "skills_grid",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "side_by_side_text",
+              "heading_left": "Frontend & Type Safety",
+              "left_text": "• HTML5 (semantic tags, forms, tables, labels)\n• CSS3 (Flexbox, Grid, variables, responsive layouts)\n• JavaScript ES6+ (DOM, fetch(), validation, polling)\n• React.js (useState, controlled inputs, props)\n• TypeScript (strict interfaces, unions, native Node TS)",
+              "heading_right": "Backend, Database & Security",
+              "right_text": "• Node.js & Express.js 4 REST APIs\n• Binance Public Spot Ticker API integration\n• MySQL InnoDB + mysql2/promise pooling\n• node:crypto scrypt password hashing + UUID sessions\n• Git/GitHub, npm, tsc typecheck, testing fundamentals"
+            },
+            {
+              "type": "embed_code",
+              "height": 210,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border:1px solid #ddd7cb;border-radius:10px;overflow-x:auto;background:#ffffff;\"><table style=\"width:100%;border-collapse:collapse;\"><thead><tr><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Skill Area</th><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Role in Price Tracker</th><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Files</th></tr></thead><tbody><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>HTML5 / CSS3 / JS</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">7-page frontend for landing, auth, markets, watchlist, alerts & history</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>frontend/*.html, css/, js/</code></td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>TypeScript & Express</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Typed REST API server exposing 12 endpoints with auth middleware</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>backend/server.ts, tsconfig.json</code></td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>MySQL / mysql2</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Connection pool + 8 normalized InnoDB tables with foreign keys</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>backend/db.js, schema.sql</code></td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>Background Workers</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Polls Binance every 5s, prunes ticks after 2 min, triggers alerts</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>binance.js, priceChecker.js</code></td></tr></tbody></table></div>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Openended-Project",
+      "header": {
+        "title": "Price Tracker\nReal-Time Crypto Price & Alert Platform",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "pt_intro",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "table_of_contents"
+            },
+            {
+              "type": "embed_code",
+              "height": 155,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#122625 0%,#0f6b60 100%);color:#f6f4ef;padding:20px 22px;border-radius:12px;\">\n  <div style=\"display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.16);padding-bottom:10px;margin-bottom:14px;\">\n    <span style=\"font-size:14px;font-weight:700;letter-spacing:0.04em;\">PRICE TRACKER &mdash; PROJECT SNAPSHOT</span>\n    <span style=\"background:rgba(255,255,255,0.16);font-size:10.5px;padding:3px 10px;border-radius:999px;font-weight:600;\">Node.js + TS + Express + MySQL</span>\n  </div>\n  <div style=\"display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center;\">\n    <div style=\"background:rgba(255,255,255,0.10);padding:12px;border-radius:8px;\"><div style=\"font-size:24px;font-weight:800;\">7</div><div style=\"font-size:11px;opacity:.85;text-transform:uppercase;\">Frontend Pages</div></div>\n    <div style=\"background:rgba(255,255,255,0.10);padding:12px;border-radius:8px;\"><div style=\"font-size:24px;font-weight:800;\">12</div><div style=\"font-size:11px;opacity:.85;text-transform:uppercase;\">REST Endpoints</div></div>\n    <div style=\"background:rgba(255,255,255,0.10);padding:12px;border-radius:8px;\"><div style=\"font-size:24px;font-weight:800;\">8</div><div style=\"font-size:11px;opacity:.85;text-transform:uppercase;\">MySQL Tables</div></div>\n    <div style=\"background:rgba(255,255,255,0.10);padding:12px;border-radius:8px;\"><div style=\"font-size:24px;font-weight:800;\">10</div><div style=\"font-size:11px;opacity:.85;text-transform:uppercase;\">Crypto Pairs</div></div>\n  </div>\n</div>"
+            },
+            {
+              "type": "side_by_side_text",
+              "heading_left": "Problem Statement",
+              "left_text": "Cryptocurrency markets trade 24/7 with rapid price swings. Manually checking exchange tabs makes it easy to miss target entry/exit levels or sudden percentage moves across multiple coins.",
+              "heading_right": "Proposed Solution",
+              "right_text": "Price Tracker automates monitoring using a 7-page HTML/CSS/JS frontend, a typed Node.js + Express backend (backend/server.ts), a background Binance polling worker, and 8 normalized MySQL InnoDB tables."
+            },
+            {
+              "type": "button",
+              "name": "View PriceTracker Repository on GitHub",
+              "link": "https://github.com/supreethsnm-prog/PriceTracker",
+              "style": "filled"
+            }
+          ]
+        },
+        {
+          "name": "pt_architecture",
+          "shade": "style_2",
+          "elements": [
+            {
+              "type": "text",
+              "text": "System Architecture",
+              "formatting": [
+                {
+                  "phrase": "System Architecture",
+                  "bold": true,
+                  "size": 18
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "path": "assets/generated/pricetracker_architecture.png",
+              "aspect_ratio": "uncrop",
+              "alt": "Price Tracker 3-Tier Architecture Diagram",
+              "caption": "3-tier flow: 7-page MPA ↔ Express + TypeScript API & Binance Polling Worker ↔ MySQL (8 InnoDB tables)."
+            },
+            {
+              "type": "embed_code",
+              "height": 265,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border:1px solid #ddd7cb;border-radius:10px;overflow-x:auto;background:#ffffff;\"><table style=\"width:100%;border-collapse:collapse;\"><thead><tr><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Layer</th><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Technology</th><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Purpose</th></tr></thead><tbody><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>Frontend</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">HTML5, CSS3, Vanilla JS (7-page MPA)</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">index, login, register, markets, watchlist, set-alert, history</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>Backend</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Node.js + Express 4.22.3</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Serves static UI and 12 REST API endpoints with cookie auth</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>Type Safety</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">TypeScript 7.1.2 (strict)</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Typed DB rows, ConditionType union, npm run typecheck</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>Database</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">MySQL InnoDB + mysql2 3.27.0</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">8 normalized tables, FK cascades, DECIMAL(20,8) prices</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>Security</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">node:crypto (scrypt + randomUUID)</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Per-user 16-byte salt, 24h UUID sessions, httpOnly strict cookies</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><strong>Market Feed</strong></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Binance Public Spot Ticker API</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">GET /api/v3/ticker/price every 5 seconds</td></tr></tbody></table></div>"
+            }
+          ]
+        },
+        {
+          "name": "pt_api_db",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "text",
+              "text": "REST API Endpoints (12 Routes)",
+              "formatting": [
+                {
+                  "phrase": "REST API Endpoints (12 Routes)",
+                  "bold": true,
+                  "size": 18
+                }
+              ]
+            },
+            {
+              "type": "embed_code",
+              "height": 430,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border:1px solid #ddd7cb;border-radius:10px;overflow-x:auto;background:#ffffff;\"><table style=\"width:100%;border-collapse:collapse;\"><thead><tr><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Method</th><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Endpoint</th><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Auth</th><th style=\"text-align:left;padding:9px 11px;background:#efece5;color:#16191e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #ddd7cb;\">Notes</th></tr></thead><tbody><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#dcfce7;color:#15803d;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">POST</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/register</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Public</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">name, email, password (scrypt salted hash)</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#dcfce7;color:#15803d;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">POST</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/login</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Public</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">email, password; creates 24h UUID session cookie</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#dcfce7;color:#15803d;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">POST</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/logout</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Required</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Deletes session row and clears cookie</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#e0f2fe;color:#0369a1;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">GET</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/assets</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Public</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Lists 10 coins with latest Binance prices</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#e0f2fe;color:#0369a1;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">GET</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/watchlist</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Required</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Returns authenticated user's saved coins</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#dcfce7;color:#15803d;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">POST</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/watchlist</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Required</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Adds { symbol } to watchlist (409 on duplicate)</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#fee2e2;color:#b91c1c;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">DELETE</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/watchlist/:symbol</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Required</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Removes coin from user's watchlist</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#e0f2fe;color:#0369a1;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">GET</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/alerts</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Required</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Lists current user's price alerts</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#dcfce7;color:#15803d;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">POST</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/alerts</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Required</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">CROSSES_ABOVE, CROSSES_BELOW, or PERCENT_CHANGE</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#fef3c7;color:#b45309;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">PATCH</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/alerts/:id</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Required</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Toggles status: ACTIVE or INACTIVE</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#fee2e2;color:#b91c1c;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">DELETE</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/alerts/:id</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Required</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Deletes own alert (WHERE user_id = ?)</td></tr><tr><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><span style=\"display:inline-block;background:#e0f2fe;color:#0369a1;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;\">GET</span></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\"><code>/api/history</code></td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Required</td><td style=\"padding:8px 11px;border-bottom:1px solid #e7e2d8;color:#374151;font-size:12.5px;vertical-align:top;\">Triggered alert audit log, newest first</td></tr></tbody></table></div>"
+            },
+            {
+              "type": "collapsible",
+              "title": "Database Schema (8 InnoDB Tables) & 10 Seeded Coins",
+              "content": "Tables in backend/schema.sql:\n• users — user_id, name, unique email, password_hash, password_salt\n• assets — 10 tracked coins with DECIMAL(20,8) last_price & last_price_at\n• sessions — UUID session_id, user_id FK, 24h expires_at\n• watchlist — composite PK (user_id, asset_id) many-to-many join\n• alerts — condition_type ENUM, target_price, percent_change, baseline_price, status\n• alert_history — triggered_price, triggered_at, notification_status, attempts\n• telegram_connections — schema prepared for 1-to-1 Telegram chat linking\n• price_ticks — recent snapshots pruned after 2 minutes\n\nPre-seeded coins: BTCUSDT, ETHUSDT, SOLUSDT, ZECUSDT, WLFIUSDT, XRPUSDT, BNBUSDT, NEARUSDT, HYPEUSDT, TRXUSDT\nSample data: sample_data.sql inserts 75 demo rows across all 8 tables."
+            },
+            {
+              "type": "embed_code",
+              "height": 200,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">JavaScript</span><span>backend/priceChecker.js (Alert Evaluation)</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">const goingUp =\n  alert.condition_type === &quot;CROSSES_ABOVE&quot; ||\n  (alert.condition_type === &quot;PERCENT_CHANGE&quot; &amp;&amp; Number(alert.percent_change) &gt; 0);\nconst reached = goingUp ? price &gt;= target : price &lt;= target;\nif (!reached) continue;\n\nawait db.query(&quot;UPDATE alerts SET status = &#x27;TRIGGERED&#x27; WHERE alert_id = ?&quot;, [alert.alert_id]);\nawait db.query(\n  &quot;INSERT INTO alert_history (alert_id, triggered_price) VALUES (?, ?)&quot;,\n  [alert.alert_id, price]\n);</pre></div>"
+            }
+          ]
+        },
+        {
+          "name": "pt_reqs_testing",
+          "shade": "style_2",
+          "elements": [
+            {
+              "type": "side_by_side_text",
+              "heading_left": "Functional Requirements",
+              "left_text": "• Register/login/logout with unique email & session auth\n• Publicly viewable market prices for 10 crypto coins\n• Personal watchlist CRUD persisted in MySQL\n• Alerts for CROSSES_ABOVE, CROSSES_BELOW, PERCENT_CHANGE\n• Toggle active/inactive, delete alerts, view trigger history",
+              "heading_right": "Non-Functional Requirements",
+              "right_text": "• Security: scrypt salted hashes, httpOnly strict cookies, parameterized SQL\n• Reliability: busy guard prevents overlapping poll ticks\n• Performance: mysql2 pooling & 2-min price_ticks pruning\n• Maintainability: strict TypeScript types & modular backend"
+            },
+            {
+              "type": "collapsible",
+              "title": "Testing Status, Known Limitation & Conclusion",
+              "content": "Testing Status (honest note): No automated Selenium or unit test suite is committed in the repo. Verification uses `npm run typecheck` and manual E2E checks across registration (201/409), cookie auth (401 redirect), live polling, watchlist CRUD, percent-change target math, and alert_history logging.\n\nKnown Limitation (from README.md): The telegram_connections table exists in MySQL, but outbound Telegram message delivery is not yet implemented.\n\nConclusion: Price Tracker integrates every layer of the Web Technology Laboratory stack — semantic HTML/CSS/JS, strict TypeScript + Express REST APIs, external Binance polling, salted session auth, and normalized MySQL storage."
+            },
+            {
+              "type": "embed_code",
+              "height": 135,
+              "code": "<div style=\"font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#141923;color:#e5e9f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#1c2432;border-bottom:1px solid #263042;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8b95a7;\"><span style=\"color:#7dd3c8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;\">Shell</span><span>Quickstart Commands (README.md)</span></div><pre style=\"margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;color:#e5e9f0;\">npm install\nnpm run db:setup    # runs backend/schema.sql (8 tables &amp; 10 coins)\nnpm run typecheck   # strict TypeScript check (tsc)\nnpm run dev         # http://localhost:3000</pre></div>"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": "Get in touch at [email address] • Web Technology Laboratory Portfolio • Project: https://github.com/supreethsnm-prog/PriceTracker",
+    "style": "style_3"
+  }
+}

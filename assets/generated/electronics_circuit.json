@@ -1,0 +1,50 @@
+{
+  "id": "electronics_circuit",
+  "platform": "tinkercad",
+  "title": "Tinkercad Circuit Schematic",
+  "description": "Circuit interface extracted from project documentation",
+  "components": [
+    {
+      "id": "arduino_uno_r3",
+      "type": "Arduino Uno R3",
+      "properties": {}
+    },
+    {
+      "id": "dht11_sensor",
+      "type": "DHT11 Sensor",
+      "properties": {}
+    },
+    {
+      "id": "soil_moisture_sensor",
+      "type": "Soil Moisture Sensor",
+      "properties": {}
+    }
+  ],
+  "connections": [
+    {
+      "from_pin": "DHT11.VCC",
+      "to_pin": "Arduino.5V"
+    },
+    {
+      "from_pin": "DHT11.GND",
+      "to_pin": "Arduino.GND"
+    },
+    {
+      "from_pin": "DHT11.DATA",
+      "to_pin": "Arduino.D2"
+    },
+    {
+      "from_pin": "Soil_Moisture.VCC",
+      "to_pin": "Arduino.5V"
+    },
+    {
+      "from_pin": "Soil_Moisture.GND",
+      "to_pin": "Arduino.GND"
+    },
+    {
+      "from_pin": "Soil_Moisture.SIG",
+      "to_pin": "Arduino.A0"
+    }
+  ],
+  "metadata": {}
+}

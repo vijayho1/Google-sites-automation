@@ -1,0 +1,182 @@
+{
+  "site_name": "Vijay Hiremath | Linear Algebra",
+  "theme": {
+    "name": "vision",
+    "color_index": 0,
+    "font_style": "classic"
+  },
+  "header": {
+    "title": "VIJAY HIREMATH\nLinear Algebra & AI Systems",
+    "type": "banner"
+  },
+  "sections": [
+    {
+      "name": "about_me",
+      "shade": "style_1",
+      "elements": [
+        {
+          "type": "table_of_contents"
+        },
+        {
+          "type": "side_by_side_text",
+          "heading_left": "👨‍💻 About Me",
+          "left_text": "I am Vijay Hiremath, a student based in Hubli, Karnataka with a strong focus on AI/ML, system programming, and mathematical logic. I learn by building practical projects and debugging real-world systems, going beyond pure theory.",
+          "heading_right": "🎯 Core Focus & Philosophy",
+          "right_text": "Specializing in linear algebra foundations for machine learning: transforming vectors, matrix system operators, orthogonality, and singular value decomposition into scalable code."
+        },
+        {
+          "type": "button",
+          "name": "Explore Mini Project",
+          "link": "https://sites.google.com/kletech.ac.in/maths540/mini-project",
+          "style": "filled"
+        },
+        {
+          "type": "button",
+          "name": "View Course Chapters",
+          "link": "https://sites.google.com/kletech.ac.in/maths540/home",
+          "style": "outlined"
+        }
+      ]
+    },
+    {
+      "name": "campus_showcase",
+      "shade": "style_2",
+      "elements": [
+        {
+          "type": "text",
+          "text": "KLE Technological University Campus",
+          "formatting": [
+            {
+              "phrase": "KLE Technological University Campus",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "path": "collapsible_multi_success.png",
+          "aspect_ratio": "uncrop",
+          "alt": "KLE Technological University Campus",
+          "caption": "KLE Technological University - Hubli, Karnataka"
+        }
+      ]
+    },
+    {
+      "name": "strengths_and_hobbies",
+      "shade": "style_1",
+      "elements": [
+        {
+          "type": "divider"
+        },
+        {
+          "type": "side_by_side_text",
+          "heading_left": "⚡ Personal Strengths",
+          "left_text": "• Strong logical and analytical thinking with solid foundation in mathematics.\n• Hands-on problem solver who learns by building projects.\n• High curiosity in backend development, AI/ML, and system architecture.\n• Persistent, resilient, and goal-oriented with focus on real-world impact.",
+          "heading_right": "🚀 Hobbies & Interests",
+          "right_text": "• Coding and developing software in backend systems and AI/ML.\n• Solving mathematical and logic puzzles to sharpen analytical reasoning.\n• Exploring developer tools, participating in hackathons, and reading tech books.\n• Gaming, movies, and traveling across new places."
+        },
+        {
+          "type": "collapsible",
+          "title": "📚 Course Chapters Breakdown (CH 1 – CH 7)",
+          "content": "• CH 1: Data as Vectors — Representation, norms, and distance metrics.\n• CH 2: Matrices as System Operators — Linear transformations.\n• CH 3: Solving Systems of Linear Equations — Gaussian elimination and rank.\n• CH 4: Vector Spaces — Subspaces, basis, and dimension.\n• CH 5: Orthogonality — Projections and Gram-Schmidt.\n• CH 6: Eigenvectors & Eigenvalues — Spectral theorem and diagonalization.\n• CH 7: Singular Value Decomposition (SVD) — Low-rank approximation."
+        },
+        {
+          "type": "spacer",
+          "height": 40
+        }
+      ]
+    },
+    {
+      "name": "connect_footer",
+      "shade": "style_3",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Connect with Vijay Hiremath",
+          "formatting": [
+            {
+              "phrase": "Connect with Vijay Hiremath",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "social_links",
+          "links": [
+            "https://github.com",
+            "https://linkedin.com",
+            "https://x.com",
+            "https://youtube.com"
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "Chapters",
+      "header": {
+        "title": "Linear Algebra Course Chapters",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "chapters_index",
+          "shade": "style_1",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Comprehensive lecture notes and code implementations for Linear Algebra (MATHS 540)."
+            }
+          ]
+        }
+      ],
+      "subpages": [
+        {
+          "name": "CH 1 - Vectors",
+          "header": {
+            "title": "Chapter 1: Data as Vectors",
+            "type": "banner"
+          }
+        },
+        {
+          "name": "CH 2 - Matrices",
+          "header": {
+            "title": "Chapter 2: Matrices as Operators",
+            "type": "banner"
+          }
+        },
+        {
+          "name": "CH 7 - SVD",
+          "header": {
+            "title": "Chapter 7: Singular Value Decomposition",
+            "type": "banner"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mini Project",
+      "header": {
+        "title": "Linear Algebra Applied Mini Project",
+        "type": "banner"
+      },
+      "sections": [
+        {
+          "name": "project_overview",
+          "shade": "style_2",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Practical implementation of matrix decomposition algorithms in AI and data compression."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": "© 2026 Vijay Hiremath • KLE Technological University. Built with Google Sites Automation.",
+    "style": "style_3"
+  }
+}
